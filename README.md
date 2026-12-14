@@ -15,14 +15,18 @@ Chlorine mounts a new module above `creport`'s `main` module by patching in an `
 
 The Chlorine homebrew app then presents this error report for partial viewing on the console, but can place the full report onto your SD card at `sdmc:/chlorine/YYYY-MM-DD HH-MM-SS <Game Name/Program ID>.txt` (and sometimes `.jpg`). Chlorine will show more than the error log in settings on the console, since occasionally the system asks for errors to be hidden.
 
-kaiHEN blocks LayeredFS to programs that are not games, Chlorine, unfortunately, depends on a modified version of kaiHEN that skips that check. I have a fork with files available to download based on the `28e3044` commit. If upstream kaiHEN loses or loosens this check, I'll remove this notice and you can go back to main. Regardless, I will update my fork when new versions of kaiHEN come out.
+kaiHEN blocks LayeredFS to programs that are not games, Chlorine, unfortunately, depends on a modified version of kaiHEN that skips that check. I have a fork with files available to download based on the `d998f52` commit. If upstream kaiHEN loses or loosens this check, I'll remove this notice and you can go back to main. Regardless, I will update my fork when new versions of kaiHEN come out.
 
 This obviously doesn't catch crashes that aren't caught by `creport`, but most crashes while developing homebrew and mods should go in that direction (including some fatals), and this will save you an incredible amount of time. It can catch games and system programs/applets.
+
+The Chlorine app can delete reports from the console, but this does not solve the ban risk. There can still be inconsistencies in your error log, and even cycling all 50 system stored errors doesn't mean any telemetry from using this program is gone. The act of deleting errors outside the natural cycle may also leave negative telemetry on your console.
 
 
 ## Installation
 
-Since this requires a modified version of kaiHEN, you will need to restart your console and re-acquire using whatever method you prefer, but with the kaiHEN files to be staged replaced with [this release from my fork](https://github.com/Ben216k/kaihen/releases/tag/20261207.chlorine). This version includes hot updating for kaiHEN, what upstream will have soon, so if you avoid crashing your console, you don't need to reboot after this one!
+Since this requires a modified version of kaiHEN, you will need to restart your console and re-acquire using whatever method you prefer, but with the kaiHEN files to be staged replaced with [this release from my fork](https://github.com/Ben216k/kaihen/releases/tag/20261214.chlorine). This version includes hot updating for kaiHEN, what the next upstream release will have soon, so if you avoid crashing your console, you don't need to reboot after this one! 
+
+If you are already coming from a modified kaiHEN that supports hot reloading, you can use your favorite hot reloading app, and update to this one without a reboot. Some modified kaiHEN forks, like okaihen, already support system codefs modding, so those already support Chlorine, and do not need to be replaced. Check what your fork supports before switching. 
 
 Download the [latest release](https://github.com/Ben216k/Chlorine/releases/latest) and extract it to the root of your SD card. That would add these two files:
 

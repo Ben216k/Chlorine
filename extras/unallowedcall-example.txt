@@ -1,51 +1,51 @@
-chlorine-creport 1.1.1
+chlorine-creport 1.2.0
 x0 0000000000000000 x1 00000000000083ff
 
-argument region at 00000040bdc63000, first bytes:
+argument region at 0000000ab7263000, first bytes:
     009000000a000000000000000000000000000000000000000000000000000000  ................................
-    3239382031203120310000000000000000000000000000000000000000000000  298 1 1 1.......................
-  command line: "298 1 1 1"
+    3630332031203120310000000000000000000000000000000000000000000000  603 1 1 1.......................
+  command line: "603 1 1 1"
 
-crashed process 298
+crashed process 603
 attach 00000000
 
 events (thread creations left out):
-  type 0 flags 00000001 thread 0000000000000000 program 0400c2500fc20000 process 298 name "Application"
-    000000000100000000000000000000000000c20f50c200042a01000000000000  ....................P...*.......
-    4170706c69636174696f6e007718000000c066690d0000000000000000000000  Application.w.....fi............
-  type 4 flags 00000001 thread 0000000000002f5f exception 8 (undefined system call) at 0000007cec540de0 svc 0x60
-    04000000010000005f2f0000000000000800000000000000e00d54ec7c000000  ........_/................T.|...
+  type 0 flags 00000001 thread 0000000000000000 program 0400c2500fc20000 process 603 name "Application"
+    000000000100000000000000000000000000c20f50c200045b02000000000000  ....................P...[.......
+    4170706c69636174696f6e00771800000090b08f490000000000000000000000  Application.w.......I...........
+  type 4 flags 00000001 thread 000000000000cb24 exception 8 (undefined system call) at 0000002161940de0 svc 0x60
+    040000000100000024cb0000000000000800000000000000e00d946121000000  ........$..................a!...
     6000000000000000000000000000000000000000000000000000000000000000  `...............................
   type 4 flags 00000001 thread 0000000000000000 exception 4 (debugger attached) at 0000000000000000 detail 0000000000000000
     0400000001000000000000000000000004000000000000000000000000000000  ................................
     0000000000000000000000000000000000000000000000000000000000000000  ................................
 
 modules:
-  m0 0000007ce5000000-0000007ce5020000 nnrtld.nss build b5a2d1b559bbd301752a26469012c6e38624fe8a
-  m1 0000007ce5020000-0000007ceb400000 main build 58db99adb946268ceb51d18fb3386805afc29377
-  m2 0000007ceb400000-0000007ceb500000
-  m3 0000007ceb500000-0000007cec540000 build 8856e4fbe0d59d9791fa59c78c5cc371fb709e91
-  m4 0000007cec540000-0000007cec550000
-  m5 0000007cec550000-0000007ced540000 nnSdk.nss build 559b60868949ff0dbc304f0cc57f361c97efd00d
+  m0 000000215a400000-000000215a420000 nnrtld.nss build b5a2d1b559bbd301752a26469012c6e38624fe8a
+  m1 000000215a420000-0000002160800000 main build 58db99adb946268ceb51d18fb3386805afc29377
+  m2 0000002160800000-0000002160900000
+  m3 0000002160900000-0000002161940000 build 8856e4fbe0d59d9791fa59c78c5cc371fb709e91
+  m4 0000002161940000-0000002161950000
+  m5 0000002161950000-0000002162940000 nnSdk.nss build 559b60868949ff0dbc304f0cc57f361c97efd00d
 
 crash: undefined system call at m4+de0
   svc 0x60
   error code 2168-0008
 
 dying message:
-  message at 0000001d84e6e000, 0x18 bytes:
+  message at 00000033c1a6e000, 0x18 bytes:
     2ee167bc0f49417700000000000000000000000000000000                  ..g..IAw................
 
-thread 0000000000002f5f (faulting)
-  x00 0000000000000000 x01 0000007cec5446f0 x02 000000000000002e x03 0000000000000001
-  x04 0000000000000004 x05 0000000000000001 x06 0000000000000001 x07 0000000000000000
+thread 000000000000cb24 (faulting)
+  x00 0000000000000000 x01 00000021619446f0 x02 0000000000000035 x03 0000000000000001
+  x04 000000000000000d x05 000000000000000a x06 0000000000000001 x07 0000000000000000
   x08 0000000000000000 x09 0000000000000000 x10 0000000000000000 x11 0000000000000000
   x12 0000000000000000 x13 0000000000000000 x14 0000000000000000 x15 0000000000000000
-  x16 0000000000000000 x17 0000000000000000 x18 0000000000000003 x19 00000000002fb191
-  x20 0000007cec54a000 x21 000003654c8ddac5 x22 0000007cec54a850 x23 00000365300c5248
-  x24 0000007cec698c10 x25 0000000003e95ba8 x26 0000000000007a12 x27 000000006fc23ac0
-  x28 000003655224aa9e
-  fp 0000001a67b27f10  sp 0000001a67b27f10  psr 80000000  tpidr 0000001b67061da0
+  x16 0000000000000000 x17 0000000000000000 x18 0000000000000000 x19 00000000002fb126
+  x20 000000216194a000 x21 000010fb34e64a93 x22 000000216194a850 x23 000010fb04163c23
+  x24 0000002161a98c10 x25 0000000003e95ba8 x26 0000000000007a12 x27 000000006fc23ac0
+  x28 000010fb3a7d1704
+  fp 0000005337c44f10  sp 0000005337c44f10  psr 80000000  tpidr 00000031a3c61da0
   v00 00000000000000000000000000000000 v01 00000000000000000000000000000000
   v02 00000000000000000000000000000000 v03 00000000000000000000000000000000
   v04 00000000000000000000000000000000 v05 00000000000000000000000000000000
@@ -70,65 +70,56 @@ thread 0000000000002f5f (faulting)
     m5+150818 nn::os::detail::ThreadManagerImplByHorizon::CreateThread(nn::os::ThreadType*, void (*)(nn::os::ThreadType*), int)+0x3f0 (past its end)
   at pc
   instructions from m4+da0:
-    54fffb68 d0000040 91000006 912180c6 90000021 d28005c2 911bc021 f85f00c4
-    d2800023 f85f80c0 cb040384 cb000385 d2800000 9ada0884 9ada08a5 b94000c6
+    91000006 912180c6 90000021 d28006a2 911bc021 f85f00c4 d2800023 f85f80c0
+    cb040384 cb000385 d2800000 9ada0884 9ada08a5 b94000c6 d503201f d503201f
     >d4000c01 d4200c00 17fffffe 9121a281 f9400033 9121c281 f9400037 9ada0801
   at lr
   instructions from m4+ca8:
     9b007f40 aa1303f7 f9003fe0 9b1b7f5b d0000040 91000014 d29c2000 91214296
-    f2a0bea0 d2800015 d63f0300 d53be03c cb130393 eb19027f 54000408 97ffff27
-    >d2817801 8a010000 eb01001f 54000aa1 cb150380 b4000d95 f9403be1 eb00003f
+    f2a0bea0 d2800015 d63f0300 d53be03c cb130393 eb19027f 540003e8 97ffff27
+    >92740c00 f1403c1f 54000ac1 cb150380 b4000db5 f9403be1 eb00003f 540004c9
   memory at registers:
-    x01 0000007cec5446f0 m4+46f0
-      0000007cec5446d0 364e7061644a6f794475616c53746174654569524b6a00000000000000000000  6NpadJoyDualStateEiRKj..........
-      0000007cec5446f0 48616e675265706f72743a204c2b522b5a4c2b5a522b4d696e75732068656c64  HangReport: L+R+ZL+ZR+Minus held
-      0000007cec544710 20666f722033207365636f6e6473000048616e675265706f72743a2074686520   for 3 seconds..HangReport: the 
-      0000007cec544730 67616d652773206c6f6f70206d616465206e6f20547279506f704e6f74696669  game's loop made no TryPopNotifi
-    x20 0000007cec54a000 m4+a000
-      0000007cec549fe0 0000000000000000000000000000000000000000000000000000000000000000  ................................
-      0000007cec54a000 a0dbb9ec7c00000080e3b9ec7c00000090dcb9ec7c000000408869ec7c000000  ....|.......|.......|...@.i.|...
-      0000007cec54a020 908869ec7c000000108b69ec7c000000108c69ec7c0000000000000000000000  ..i.|.....i.|.....i.|...........
-      0000007cec54a040 20308e7a1b00000020e0853a1d00000050a054ec7c00000050a054ec7c000000   0.z.... ..:....P.T.|...P.T.|...
-    x22 0000007cec54a850 m4+a850
-      0000007cec54a830 000000000000000000000000000000000100000001000000108c69ec7c000000  ..........................i.|...
-      0000007cec54a850 46b4225265030000ce0e24526503000001000000000000004b03000000000000  F."Re.....$Re...........K.......
-      0000007cec54a870 4b03000000000000b0d3b9ec7c000000305ea6ec7c000000d062a6ec7c000000  K...........|...0^..|....b..|...
-      0000007cec54a890 000000000000000090dcb9ec7c00000000000000000000000000000000000000  ............|...................
-  ipc buffer at 0000000d6966ca00:
+    x01 00000021619446f0 m4+46f0
+      00000021619446d0 364e7061644a6f794475616c53746174654569524b6a00000000000000000000  6NpadJoyDualStateEiRKj..........
+      00000021619446f0 48616e675265706f72743a20616c6c20666f757220442d70616420627574746f  HangReport: all four D-pad butto
+      0000002161944710 6e732068656c6420666f722033207365636f6e64730000000000000000000000  ns held for 3 seconds...........
+      0000002161944730 48616e675265706f72743a207468652067616d652773206c6f6f70206d616465  HangReport: the game's loop made
+    x20 000000216194a000 m4+a000
+      0000002161949fe0 0000000000000000000000000000000000000000000000000000000000000000  ................................
+      000000216194a000 a0dbf9612100000080e3f9612100000090dcf961210000004088a96121000000  ...a!......a!......a!...@..a!...
+      000000216194a020 9088a96121000000108ba96121000000108ca961210000000000000000000000  ...a!......a!......a!...........
+      000000216194a040 20304eb73100000020e045773300000050a094612100000050a0946121000000   0N.1... .Ew3...P..a!...P..a!...
+    x22 000000216194a850 m4+a850
+      000000216194a830 000000000000000000000000000000000100000001000000108ca96121000000  ...........................a!...
+      000000216194a850 36c0763afb1000006007783afb1000000100000000000000d205000000000000  6.v:....`.x:....................
+      000000216194a870 c605000000000000b0d3f96121000000305ee66121000000d062e66121000000  ...........a!...0^.a!....b.a!...
+      000000216194a890 000000000000000090dcf9612100000080e3f961210000000000000000000000  ...........a!......a!...........
+  ipc buffer at 000000498fb09a00:
     (0x100 zero bytes)
 
-thread 0000000000002f56
+thread 000000000000cb1b
   name "MainThread"
-  pc m1+ac2c38
-  lr m1+4814858
+  pc m5+180cd0 svc 0x18
+  lr m5+1511d8 nn::os::detail::InterProcessEventImplByHorizon::Wait(unsigned int, bool)+0x78
   backtrace:
-    m1+4824bd4
-    m1+481f4e0
-    m1+481efb4
-    m1+481f220
-    m1+13c67c4
-    m1+13502d8
-    m1+4f1f9f0
-    m1+4831c40
-    m1+47807dc
-    m1+4780c5c
-    m1+4914dac
-    m1+4c4ad8c
-    m1+4c4f30c
-    m1+4662b4c
-    m1+4662b68
-    m1+4662b68
-    m1+4662b68
-    m1+466069c
-    m1+123f758
-    m1+46601b8
+    m5+551adc
+    m5+551718 nn::syncpt::sdk::InitializeEx(void*, unsigned long, nn::syncpt::sdk::LibraryOptions)+0xe48 (past its end)
+    m5+5515a4 nn::syncpt::sdk::InitializeEx(void*, unsigned long, nn::syncpt::sdk::LibraryOptions)+0xcd4 (past its end)
+    m5+552f78 nn::syncpt::sdk::WaitSyncPoint(nn::syncpt::sdk::SyncPointHandle const&)+0x38
+    m5+57ccf0 NvRmHost1xChannelSetModuleBandwidth+0x310 (past its end)
+    m5+57c610 NvRmHost1xSyncpointWait+0xa0
+    m5+587ac8 NvRmSyncCalculateSizeForInplaceSyncpoints+0x308 (past its end)
+    m5+5e3908
+    m5+5ec9fc
+    m1+4660df0
+    m1+46601e8
     m1+4660130
     m1+4661918
     m1+455a040 nnMain+0x690
     m5+118ee8 nn::init::Start(unsigned long, unsigned long, void (*)(), void (*)(), void (*)())+0x58
     m0+8c
 
-thread 0000000000002f5c
+thread 000000000000cb21
   name "SdkSystemThread"
   pc m5+180cd0 svc 0x18
   lr m5+1500e8 nn::os::detail::MultiWaitImplByHorizon::WaitSynchronizationN(int*, int, unsigned int*, int, long)+0x28
@@ -140,7 +131,7 @@ thread 0000000000002f5c
     m5+149cd0 nn::os::detail::ThreadManager::CreateThread(nn::os::ThreadType*, void (*)(void*), void*, void*, unsigned long, int, int)+0x29c (past its end)
     m5+150818 nn::os::detail::ThreadManagerImplByHorizon::CreateThread(nn::os::ThreadType*, void (*)(nn::os::ThreadType*), int)+0x3f0 (past its end)
 
-thread 0000000000002f5d
+thread 000000000000cb22
   name "Presentation Thread"
   pc m5+180ecc svc 0x34
   lr m5+1467f0 nn::os::ReceiveLightMessageQueue(unsigned long*, nn::os::LightMessageQueueType*)+0xb0
@@ -150,7 +141,7 @@ thread 0000000000002f5d
     m5+149cd0 nn::os::detail::ThreadManager::CreateThread(nn::os::ThreadType*, void (*)(void*), void*, void*, unsigned long, int, int)+0x29c (past its end)
     m5+150818 nn::os::detail::ThreadManagerImplByHorizon::CreateThread(nn::os::ThreadType*, void (*)(nn::os::ThreadType*), int)+0x3f0 (past its end)
 
-thread 0000000000002f5e
+thread 000000000000cb23
   name "VibrationThread"
   pc m5+180ecc svc 0x34
   lr m5+1467f0 nn::os::ReceiveLightMessageQueue(unsigned long*, nn::os::LightMessageQueueType*)+0xb0
@@ -160,7 +151,7 @@ thread 0000000000002f5e
     m5+149cd0 nn::os::detail::ThreadManager::CreateThread(nn::os::ThreadType*, void (*)(void*), void*, void*, unsigned long, int, int)+0x29c (past its end)
     m5+150818 nn::os::detail::ThreadManagerImplByHorizon::CreateThread(nn::os::ThreadType*, void (*)(nn::os::ThreadType*), int)+0x3f0 (past its end)
 
-thread 0000000000002f60
+thread 000000000000cb25
   name "Resource Control"
   pc m5+180ecc svc 0x34
   lr m5+1467f0 nn::os::ReceiveLightMessageQueue(unsigned long*, nn::os::LightMessageQueueType*)+0xb0
@@ -170,7 +161,7 @@ thread 0000000000002f60
     m5+149cd0 nn::os::detail::ThreadManager::CreateThread(nn::os::ThreadType*, void (*)(void*), void*, void*, unsigned long, int, int)+0x29c (past its end)
     m5+150818 nn::os::detail::ThreadManagerImplByHorizon::CreateThread(nn::os::ThreadType*, void (*)(nn::os::ThreadType*), int)+0x3f0 (past its end)
 
-thread 0000000000002f61
+thread 000000000000cb26
   name "Resource Memory"
   pc m5+180ecc svc 0x34
   lr m5+1467f0 nn::os::ReceiveLightMessageQueue(unsigned long*, nn::os::LightMessageQueueType*)+0xb0
@@ -180,7 +171,7 @@ thread 0000000000002f61
     m5+149cd0 nn::os::detail::ThreadManager::CreateThread(nn::os::ThreadType*, void (*)(void*), void*, void*, unsigned long, int, int)+0x29c (past its end)
     m5+150818 nn::os::detail::ThreadManagerImplByHorizon::CreateThread(nn::os::ThreadType*, void (*)(nn::os::ThreadType*), int)+0x3f0 (past its end)
 
-thread 0000000000002f62
+thread 000000000000cb27
   name "ARes Loading First"
   pc m5+180ecc svc 0x34
   lr m5+1467f0 nn::os::ReceiveLightMessageQueue(unsigned long*, nn::os::LightMessageQueueType*)+0xb0
@@ -190,7 +181,7 @@ thread 0000000000002f62
     m5+149cd0 nn::os::detail::ThreadManager::CreateThread(nn::os::ThreadType*, void (*)(void*), void*, void*, unsigned long, int, int)+0x29c (past its end)
     m5+150818 nn::os::detail::ThreadManagerImplByHorizon::CreateThread(nn::os::ThreadType*, void (*)(nn::os::ThreadType*), int)+0x3f0 (past its end)
 
-thread 0000000000002f63
+thread 000000000000cb28
   name "ARes Loading Second"
   pc m5+180ecc svc 0x34
   lr m5+1467f0 nn::os::ReceiveLightMessageQueue(unsigned long*, nn::os::LightMessageQueueType*)+0xb0
@@ -200,7 +191,7 @@ thread 0000000000002f63
     m5+149cd0 nn::os::detail::ThreadManager::CreateThread(nn::os::ThreadType*, void (*)(void*), void*, void*, unsigned long, int, int)+0x29c (past its end)
     m5+150818 nn::os::detail::ThreadManagerImplByHorizon::CreateThread(nn::os::ThreadType*, void (*)(nn::os::ThreadType*), int)+0x3f0 (past its end)
 
-thread 0000000000002f64
+thread 000000000000cb29
   name "DecompThread"
   pc m5+180ecc svc 0x34
   lr m5+1467f0 nn::os::ReceiveLightMessageQueue(unsigned long*, nn::os::LightMessageQueueType*)+0xb0
@@ -210,7 +201,7 @@ thread 0000000000002f64
     m5+149cd0 nn::os::detail::ThreadManager::CreateThread(nn::os::ThreadType*, void (*)(void*), void*, void*, unsigned long, int, int)+0x29c (past its end)
     m5+150818 nn::os::detail::ThreadManagerImplByHorizon::CreateThread(nn::os::ThreadType*, void (*)(nn::os::ThreadType*), int)+0x3f0 (past its end)
 
-thread 0000000000002f65
+thread 000000000000cb2a
   name "ZstdDecompThread"
   pc m5+180ecc svc 0x34
   lr m5+1467f0 nn::os::ReceiveLightMessageQueue(unsigned long*, nn::os::LightMessageQueueType*)+0xb0
@@ -220,7 +211,7 @@ thread 0000000000002f65
     m5+149cd0 nn::os::detail::ThreadManager::CreateThread(nn::os::ThreadType*, void (*)(void*), void*, void*, unsigned long, int, int)+0x29c (past its end)
     m5+150818 nn::os::detail::ThreadManagerImplByHorizon::CreateThread(nn::os::ThreadType*, void (*)(nn::os::ThreadType*), int)+0x3f0 (past its end)
 
-thread 0000000000002f66
+thread 000000000000cb2b
   name "DecompThread"
   pc m5+180ecc svc 0x34
   lr m5+1467f0 nn::os::ReceiveLightMessageQueue(unsigned long*, nn::os::LightMessageQueueType*)+0xb0
@@ -230,7 +221,7 @@ thread 0000000000002f66
     m5+149cd0 nn::os::detail::ThreadManager::CreateThread(nn::os::ThreadType*, void (*)(void*), void*, void*, unsigned long, int, int)+0x29c (past its end)
     m5+150818 nn::os::detail::ThreadManagerImplByHorizon::CreateThread(nn::os::ThreadType*, void (*)(nn::os::ThreadType*), int)+0x3f0 (past its end)
 
-thread 0000000000002f67
+thread 000000000000cb2c
   name "ZstdDecompThread"
   pc m5+180ecc svc 0x34
   lr m5+1467f0 nn::os::ReceiveLightMessageQueue(unsigned long*, nn::os::LightMessageQueueType*)+0xb0
@@ -240,7 +231,7 @@ thread 0000000000002f67
     m5+149cd0 nn::os::detail::ThreadManager::CreateThread(nn::os::ThreadType*, void (*)(void*), void*, void*, unsigned long, int, int)+0x29c (past its end)
     m5+150818 nn::os::detail::ThreadManagerImplByHorizon::CreateThread(nn::os::ThreadType*, void (*)(nn::os::ThreadType*), int)+0x3f0 (past its end)
 
-thread 0000000000002f68
+thread 000000000000cb2d
   name "engine::GraphicsModule"
   pc m5+180ecc svc 0x34
   lr m5+1467f0 nn::os::ReceiveLightMessageQueue(unsigned long*, nn::os::LightMessageQueueType*)+0xb0
@@ -250,7 +241,7 @@ thread 0000000000002f68
     m5+149cd0 nn::os::detail::ThreadManager::CreateThread(nn::os::ThreadType*, void (*)(void*), void*, void*, unsigned long, int, int)+0x29c (past its end)
     m5+150818 nn::os::detail::ThreadManagerImplByHorizon::CreateThread(nn::os::ThreadType*, void (*)(nn::os::ThreadType*), int)+0x3f0 (past its end)
 
-thread 0000000000002f69
+thread 000000000000cb2e
   name "rmbl::VibrationThread"
   pc m5+180cfc svc 0x1c
   lr m5+1517ec nn::os::detail::InternalConditionVariableImplByHorizon::TimedWait(nn::os::detail::InternalCriticalSection*, nn::os::detail::TimeoutHelper const&)+0x68
@@ -262,7 +253,7 @@ thread 0000000000002f69
     m5+149cd0 nn::os::detail::ThreadManager::CreateThread(nn::os::ThreadType*, void (*)(void*), void*, void*, unsigned long, int, int)+0x29c (past its end)
     m5+150818 nn::os::detail::ThreadManagerImplByHorizon::CreateThread(nn::os::ThreadType*, void (*)(nn::os::ThreadType*), int)+0x3f0 (past its end)
 
-thread 0000000000002f6a
+thread 000000000000cb2f
   name "BaseProcCreateAndDeleteThread"
   pc m5+180ecc svc 0x34
   lr m5+1467f0 nn::os::ReceiveLightMessageQueue(unsigned long*, nn::os::LightMessageQueueType*)+0xb0
@@ -272,7 +263,7 @@ thread 0000000000002f6a
     m5+149cd0 nn::os::detail::ThreadManager::CreateThread(nn::os::ThreadType*, void (*)(void*), void*, void*, unsigned long, int, int)+0x29c (past its end)
     m5+150818 nn::os::detail::ThreadManagerImplByHorizon::CreateThread(nn::os::ThreadType*, void (*)(nn::os::ThreadType*), int)+0x3f0 (past its end)
 
-thread 0000000000002f6b
+thread 000000000000cb30
   name "BaseProcCreateAndDeleteThread"
   pc m5+180ecc svc 0x34
   lr m5+1467f0 nn::os::ReceiveLightMessageQueue(unsigned long*, nn::os::LightMessageQueueType*)+0xb0
@@ -282,7 +273,7 @@ thread 0000000000002f6b
     m5+149cd0 nn::os::detail::ThreadManager::CreateThread(nn::os::ThreadType*, void (*)(void*), void*, void*, unsigned long, int, int)+0x29c (past its end)
     m5+150818 nn::os::detail::ThreadManagerImplByHorizon::CreateThread(nn::os::ThreadType*, void (*)(nn::os::ThreadType*), int)+0x3f0 (past its end)
 
-thread 0000000000002f6c
+thread 000000000000cb31
   name "BaseProcCreateAndDeleteThread"
   pc m5+180ecc svc 0x34
   lr m5+1467f0 nn::os::ReceiveLightMessageQueue(unsigned long*, nn::os::LightMessageQueueType*)+0xb0
@@ -292,7 +283,7 @@ thread 0000000000002f6c
     m5+149cd0 nn::os::detail::ThreadManager::CreateThread(nn::os::ThreadType*, void (*)(void*), void*, void*, unsigned long, int, int)+0x29c (past its end)
     m5+150818 nn::os::detail::ThreadManagerImplByHorizon::CreateThread(nn::os::ThreadType*, void (*)(nn::os::ThreadType*), int)+0x3f0 (past its end)
 
-thread 0000000000002f6d
+thread 000000000000cb32
   name "BaseProcCreateAndDeleteThread"
   pc m5+180ecc svc 0x34
   lr m5+1467f0 nn::os::ReceiveLightMessageQueue(unsigned long*, nn::os::LightMessageQueueType*)+0xb0
@@ -302,7 +293,7 @@ thread 0000000000002f6d
     m5+149cd0 nn::os::detail::ThreadManager::CreateThread(nn::os::ThreadType*, void (*)(void*), void*, void*, unsigned long, int, int)+0x29c (past its end)
     m5+150818 nn::os::detail::ThreadManagerImplByHorizon::CreateThread(nn::os::ThreadType*, void (*)(nn::os::ThreadType*), int)+0x3f0 (past its end)
 
-thread 0000000000002f6e
+thread 000000000000cb33
   name "BaseProcCreateAndDeleteThread"
   pc m5+180ecc svc 0x34
   lr m5+1467f0 nn::os::ReceiveLightMessageQueue(unsigned long*, nn::os::LightMessageQueueType*)+0xb0
@@ -312,7 +303,7 @@ thread 0000000000002f6e
     m5+149cd0 nn::os::detail::ThreadManager::CreateThread(nn::os::ThreadType*, void (*)(void*), void*, void*, unsigned long, int, int)+0x29c (past its end)
     m5+150818 nn::os::detail::ThreadManagerImplByHorizon::CreateThread(nn::os::ThreadType*, void (*)(nn::os::ThreadType*), int)+0x3f0 (past its end)
 
-thread 0000000000002f6f
+thread 000000000000cb34
   name "BaseProcCreateAndDeleteThread"
   pc m5+180ecc svc 0x34
   lr m5+1467f0 nn::os::ReceiveLightMessageQueue(unsigned long*, nn::os::LightMessageQueueType*)+0xb0
@@ -322,7 +313,7 @@ thread 0000000000002f6f
     m5+149cd0 nn::os::detail::ThreadManager::CreateThread(nn::os::ThreadType*, void (*)(void*), void*, void*, unsigned long, int, int)+0x29c (past its end)
     m5+150818 nn::os::detail::ThreadManagerImplByHorizon::CreateThread(nn::os::ThreadType*, void (*)(nn::os::ThreadType*), int)+0x3f0 (past its end)
 
-thread 0000000000002f70
+thread 000000000000cb35
   name "BancModule"
   pc m5+180ecc svc 0x34
   lr m5+1467f0 nn::os::ReceiveLightMessageQueue(unsigned long*, nn::os::LightMessageQueueType*)+0xb0
@@ -332,7 +323,7 @@ thread 0000000000002f70
     m5+149cd0 nn::os::detail::ThreadManager::CreateThread(nn::os::ThreadType*, void (*)(void*), void*, void*, unsigned long, int, int)+0x29c (past its end)
     m5+150818 nn::os::detail::ThreadManagerImplByHorizon::CreateThread(nn::os::ThreadType*, void (*)(nn::os::ThreadType*), int)+0x3f0 (past its end)
 
-thread 0000000000002f71
+thread 000000000000cb36
   name "EventMgr::EventSettingLoad"
   pc m5+180ecc svc 0x34
   lr m5+1467f0 nn::os::ReceiveLightMessageQueue(unsigned long*, nn::os::LightMessageQueueType*)+0xb0
@@ -342,7 +333,7 @@ thread 0000000000002f71
     m5+149cd0 nn::os::detail::ThreadManager::CreateThread(nn::os::ThreadType*, void (*)(void*), void*, void*, unsigned long, int, int)+0x29c (past its end)
     m5+150818 nn::os::detail::ThreadManagerImplByHorizon::CreateThread(nn::os::ThreadType*, void (*)(nn::os::ThreadType*), int)+0x3f0 (past its end)
 
-thread 0000000000002f72
+thread 000000000000cb37
   name "UpdateTextureCacheThread"
   pc m5+180ecc svc 0x34
   lr m5+1467f0 nn::os::ReceiveLightMessageQueue(unsigned long*, nn::os::LightMessageQueueType*)+0xb0
@@ -352,7 +343,7 @@ thread 0000000000002f72
     m5+149cd0 nn::os::detail::ThreadManager::CreateThread(nn::os::ThreadType*, void (*)(void*), void*, void*, unsigned long, int, int)+0x29c (past its end)
     m5+150818 nn::os::detail::ThreadManagerImplByHorizon::CreateThread(nn::os::ThreadType*, void (*)(nn::os::ThreadType*), int)+0x3f0 (past its end)
 
-thread 0000000000002f73
+thread 000000000000cb38
   name "EffectResLoadingThread"
   pc m5+180ecc svc 0x34
   lr m5+1467f0 nn::os::ReceiveLightMessageQueue(unsigned long*, nn::os::LightMessageQueueType*)+0xb0
@@ -362,7 +353,7 @@ thread 0000000000002f73
     m5+149cd0 nn::os::detail::ThreadManager::CreateThread(nn::os::ThreadType*, void (*)(void*), void*, void*, unsigned long, int, int)+0x29c (past its end)
     m5+150818 nn::os::detail::ThreadManagerImplByHorizon::CreateThread(nn::os::ThreadType*, void (*)(nn::os::ThreadType*), int)+0x3f0 (past its end)
 
-thread 0000000000002f76
+thread 000000000000cb3b
   name "AudioFrameworkThread"
   pc m5+180cd0 svc 0x18
   lr m5+151198 nn::os::detail::InterProcessEventImplByHorizon::Wait(unsigned int, bool)+0x38
@@ -373,7 +364,7 @@ thread 0000000000002f76
     m5+149cd0 nn::os::detail::ThreadManager::CreateThread(nn::os::ThreadType*, void (*)(void*), void*, void*, unsigned long, int, int)+0x29c (past its end)
     m5+150818 nn::os::detail::ThreadManagerImplByHorizon::CreateThread(nn::os::ThreadType*, void (*)(nn::os::ThreadType*), int)+0x3f0 (past its end)
 
-thread 0000000000002f77
+thread 000000000000cb3c
   name "AudioUserTaskThread"
   pc m5+180c2c svc 0xb
   lr m1+496722c
@@ -383,7 +374,7 @@ thread 0000000000002f77
     m5+149cd0 nn::os::detail::ThreadManager::CreateThread(nn::os::ThreadType*, void (*)(void*), void*, void*, unsigned long, int, int)+0x29c (past its end)
     m5+150818 nn::os::detail::ThreadManagerImplByHorizon::CreateThread(nn::os::ThreadType*, void (*)(nn::os::ThreadType*), int)+0x3f0 (past its end)
 
-thread 0000000000002f78
+thread 000000000000cb3d
   name "aal::LowPrioWorkerThread"
   pc m5+180ecc svc 0x34
   lr m5+1467f0 nn::os::ReceiveLightMessageQueue(unsigned long*, nn::os::LightMessageQueueType*)+0xb0
@@ -393,7 +384,7 @@ thread 0000000000002f78
     m5+149cd0 nn::os::detail::ThreadManager::CreateThread(nn::os::ThreadType*, void (*)(void*), void*, void*, unsigned long, int, int)+0x29c (past its end)
     m5+150818 nn::os::detail::ThreadManagerImplByHorizon::CreateThread(nn::os::ThreadType*, void (*)(nn::os::ThreadType*), int)+0x3f0 (past its end)
 
-thread 0000000000002f79
+thread 000000000000cb3e
   name "PlayReporter"
   pc m5+180ecc svc 0x34
   lr m5+1467f0 nn::os::ReceiveLightMessageQueue(unsigned long*, nn::os::LightMessageQueueType*)+0xb0
@@ -403,7 +394,7 @@ thread 0000000000002f79
     m5+149cd0 nn::os::detail::ThreadManager::CreateThread(nn::os::ThreadType*, void (*)(void*), void*, void*, unsigned long, int, int)+0x29c (past its end)
     m5+150818 nn::os::detail::ThreadManagerImplByHorizon::CreateThread(nn::os::ThreadType*, void (*)(nn::os::ThreadType*), int)+0x3f0 (past its end)
 
-thread 0000000000002f7a
+thread 000000000000cb3f
   name "enl::TaskThread"
   pc m5+180ecc svc 0x34
   lr m5+14458c nn::os::TimedWaitLightEvent(nn::os::LightEventType*, nn::TimeSpan)+0xac
@@ -414,7 +405,7 @@ thread 0000000000002f7a
     m5+149cd0 nn::os::detail::ThreadManager::CreateThread(nn::os::ThreadType*, void (*)(void*), void*, void*, unsigned long, int, int)+0x29c (past its end)
     m5+150818 nn::os::detail::ThreadManagerImplByHorizon::CreateThread(nn::os::ThreadType*, void (*)(nn::os::ThreadType*), int)+0x3f0 (past its end)
 
-thread 0000000000002f7b
+thread 000000000000cb40
   name "VoiceChatThread"
   pc m5+180cd0 svc 0x18
   lr m5+1500e8 nn::os::detail::MultiWaitImplByHorizon::WaitSynchronizationN(int*, int, unsigned int*, int, long)+0x28
@@ -430,7 +421,7 @@ thread 0000000000002f7b
     m5+149cd0 nn::os::detail::ThreadManager::CreateThread(nn::os::ThreadType*, void (*)(void*), void*, void*, unsigned long, int, int)+0x29c (past its end)
     m5+150818 nn::os::detail::ThreadManagerImplByHorizon::CreateThread(nn::os::ThreadType*, void (*)(nn::os::ThreadType*), int)+0x3f0 (past its end)
 
-thread 0000000000002f7c
+thread 000000000000cb41
   name "AppletThread"
   pc m5+180ecc svc 0x34
   lr m5+1467f0 nn::os::ReceiveLightMessageQueue(unsigned long*, nn::os::LightMessageQueueType*)+0xb0
@@ -440,7 +431,7 @@ thread 0000000000002f7c
     m5+149cd0 nn::os::detail::ThreadManager::CreateThread(nn::os::ThreadType*, void (*)(void*), void*, void*, unsigned long, int, int)+0x29c (past its end)
     m5+150818 nn::os::detail::ThreadManagerImplByHorizon::CreateThread(nn::os::ThreadType*, void (*)(nn::os::ThreadType*), int)+0x3f0 (past its end)
 
-thread 0000000000002f7d
+thread 000000000000cb42
   name "SaveDataThread"
   pc m5+180ecc svc 0x34
   lr m5+1467f0 nn::os::ReceiveLightMessageQueue(unsigned long*, nn::os::LightMessageQueueType*)+0xb0
@@ -450,7 +441,7 @@ thread 0000000000002f7d
     m5+149cd0 nn::os::detail::ThreadManager::CreateThread(nn::os::ThreadType*, void (*)(void*), void*, void*, unsigned long, int, int)+0x29c (past its end)
     m5+150818 nn::os::detail::ThreadManagerImplByHorizon::CreateThread(nn::os::ThreadType*, void (*)(nn::os::ThreadType*), int)+0x3f0 (past its end)
 
-thread 0000000000002f7e
+thread 000000000000cb43
   name "Pia BackgroundScheduler"
   pc m5+180cfc svc 0x1c
   lr m5+1517ec nn::os::detail::InternalConditionVariableImplByHorizon::TimedWait(nn::os::detail::InternalCriticalSection*, nn::os::detail::TimeoutHelper const&)+0x68
@@ -459,88 +450,57 @@ thread 0000000000002f7e
     m1+9168e4
     m5+150818 nn::os::detail::ThreadManagerImplByHorizon::CreateThread(nn::os::ThreadType*, void (*)(nn::os::ThreadType*), int)+0x3f0 (past its end)
 
-thread 0000000000002f7f
+thread 000000000000cb44
   name "ModuleSystemWorker1"
   pc m5+180ecc svc 0x34
-  lr m5+144450 nn::os::WaitLightEvent(nn::os::LightEventType*)+0xf0
+  lr m5+1467f0 nn::os::ReceiveLightMessageQueue(unsigned long*, nn::os::LightMessageQueueType*)+0xb0
   backtrace:
-    m1+4c4fbc4
-    m1+4e58ab8
-    m1+4c4ad8c
-    m1+4c5000c
-    m1+4c50114
+    m1+4c500f4
     m1+46d2260
     m5+149cd0 nn::os::detail::ThreadManager::CreateThread(nn::os::ThreadType*, void (*)(void*), void*, void*, unsigned long, int, int)+0x29c (past its end)
     m5+150818 nn::os::detail::ThreadManagerImplByHorizon::CreateThread(nn::os::ThreadType*, void (*)(nn::os::ThreadType*), int)+0x3f0 (past its end)
 
-thread 0000000000002f80
+thread 000000000000cb45
   name "ModuleSystemWorker2"
-  pc m1+a6c468 aligned_alloc+0x968 (past its end)
-  lr m1+a98c6c
+  pc m5+180ecc svc 0x34
+  lr m5+1467f0 nn::os::ReceiveLightMessageQueue(unsigned long*, nn::os::LightMessageQueueType*)+0xb0
   backtrace:
-    m1+aacd88
-    m1+a9b8e0
-    m1+a9b978
-    m1+a9b978
-    m1+a9b978
-    m1+a9b978
-    m1+a89e84
-    m1+4a74f50
-    m1+4f8ef80
-    m1+4f27f20
-    m1+47807dc
-    m1+4780c5c
-    m1+4914de4
-    m1+4c4ad8c
-    m1+4c5000c
-    m1+4c50114
+    m1+4c500f4
     m1+46d2260
     m5+149cd0 nn::os::detail::ThreadManager::CreateThread(nn::os::ThreadType*, void (*)(void*), void*, void*, unsigned long, int, int)+0x29c (past its end)
     m5+150818 nn::os::detail::ThreadManagerImplByHorizon::CreateThread(nn::os::ThreadType*, void (*)(nn::os::ThreadType*), int)+0x3f0 (past its end)
 
-thread 0000000000002f81
+thread 000000000000cb46
   name "ModuleSystemWorker3"
   pc m5+180ecc svc 0x34
-  lr m5+144450 nn::os::WaitLightEvent(nn::os::LightEventType*)+0xf0
+  lr m5+1467f0 nn::os::ReceiveLightMessageQueue(unsigned long*, nn::os::LightMessageQueueType*)+0xb0
   backtrace:
-    m1+4c4fbc4
-    m1+4e58ab8
-    m1+4c4ad8c
-    m1+4c5000c
-    m1+4c50114
+    m1+4c500f4
     m1+46d2260
     m5+149cd0 nn::os::detail::ThreadManager::CreateThread(nn::os::ThreadType*, void (*)(void*), void*, void*, unsigned long, int, int)+0x29c (past its end)
     m5+150818 nn::os::detail::ThreadManagerImplByHorizon::CreateThread(nn::os::ThreadType*, void (*)(nn::os::ThreadType*), int)+0x3f0 (past its end)
 
-thread 0000000000002f82
+thread 000000000000cb47
   name "ModuleSystemWorker4"
   pc m5+180ecc svc 0x34
-  lr m5+144450 nn::os::WaitLightEvent(nn::os::LightEventType*)+0xf0
+  lr m5+1467f0 nn::os::ReceiveLightMessageQueue(unsigned long*, nn::os::LightMessageQueueType*)+0xb0
   backtrace:
-    m1+4c4fbc4
-    m1+4e58ab8
-    m1+4c4ad8c
-    m1+4c5000c
-    m1+4c50114
+    m1+4c500f4
     m1+46d2260
     m5+149cd0 nn::os::detail::ThreadManager::CreateThread(nn::os::ThreadType*, void (*)(void*), void*, void*, unsigned long, int, int)+0x29c (past its end)
     m5+150818 nn::os::detail::ThreadManagerImplByHorizon::CreateThread(nn::os::ThreadType*, void (*)(nn::os::ThreadType*), int)+0x3f0 (past its end)
 
-thread 0000000000002f83
+thread 000000000000cb48
   name "ModuleSystemWorker5"
   pc m5+180ecc svc 0x34
-  lr m5+144450 nn::os::WaitLightEvent(nn::os::LightEventType*)+0xf0
+  lr m5+1467f0 nn::os::ReceiveLightMessageQueue(unsigned long*, nn::os::LightMessageQueueType*)+0xb0
   backtrace:
-    m1+4c4fbc4
-    m1+4e58ab8
-    m1+4c4ad8c
-    m1+4c5000c
-    m1+4c50114
+    m1+4c500f4
     m1+46d2260
     m5+149cd0 nn::os::detail::ThreadManager::CreateThread(nn::os::ThreadType*, void (*)(void*), void*, void*, unsigned long, int, int)+0x29c (past its end)
     m5+150818 nn::os::detail::ThreadManagerImplByHorizon::CreateThread(nn::os::ThreadType*, void (*)(nn::os::ThreadType*), int)+0x3f0 (past its end)
 
-thread 0000000000002f84
+thread 000000000000cb49
   name "BaseProcExecutor0"
   pc m5+180ecc svc 0x34
   lr m5+1467f0 nn::os::ReceiveLightMessageQueue(unsigned long*, nn::os::LightMessageQueueType*)+0xb0
@@ -550,20 +510,17 @@ thread 0000000000002f84
     m5+149cd0 nn::os::detail::ThreadManager::CreateThread(nn::os::ThreadType*, void (*)(void*), void*, void*, unsigned long, int, int)+0x29c (past its end)
     m5+150818 nn::os::detail::ThreadManagerImplByHorizon::CreateThread(nn::os::ThreadType*, void (*)(nn::os::ThreadType*), int)+0x3f0 (past its end)
 
-thread 0000000000002f85
+thread 000000000000cb4a
   name "BaseProcExecutor1"
   pc m5+180ecc svc 0x34
-  lr m5+1443a0 nn::os::WaitLightEvent(nn::os::LightEventType*)+0x40
+  lr m5+1467f0 nn::os::ReceiveLightMessageQueue(unsigned long*, nn::os::LightMessageQueueType*)+0xb0
   backtrace:
-    m1+4c4dff0
-    m1+4c4d7a8
-    m1+4c5005c
-    m1+4c50114
+    m1+4c500f4
     m1+46d2260
     m5+149cd0 nn::os::detail::ThreadManager::CreateThread(nn::os::ThreadType*, void (*)(void*), void*, void*, unsigned long, int, int)+0x29c (past its end)
     m5+150818 nn::os::detail::ThreadManagerImplByHorizon::CreateThread(nn::os::ThreadType*, void (*)(nn::os::ThreadType*), int)+0x3f0 (past its end)
 
-thread 0000000000002f86
+thread 000000000000cb4b
   name "BaseProcExecutor2"
   pc m5+180ecc svc 0x34
   lr m5+1467f0 nn::os::ReceiveLightMessageQueue(unsigned long*, nn::os::LightMessageQueueType*)+0xb0
@@ -573,47 +530,37 @@ thread 0000000000002f86
     m5+149cd0 nn::os::detail::ThreadManager::CreateThread(nn::os::ThreadType*, void (*)(void*), void*, void*, unsigned long, int, int)+0x29c (past its end)
     m5+150818 nn::os::detail::ThreadManagerImplByHorizon::CreateThread(nn::os::ThreadType*, void (*)(nn::os::ThreadType*), int)+0x3f0 (past its end)
 
-thread 0000000000002f87
+thread 000000000000cb4c
   name "BaseProcExecutor3"
-  pc m1+3055d40
-  lr m1+3055ce0
+  pc m5+180ecc svc 0x34
+  lr m5+1467f0 nn::os::ReceiveLightMessageQueue(unsigned long*, nn::os::LightMessageQueueType*)+0xb0
   backtrace:
-    m1+15a7c34
-    m1+15a99c0
-    m1+4c4d86c
-    m1+4c5005c
-    m1+4c50114
+    m1+4c500f4
     m1+46d2260
     m5+149cd0 nn::os::detail::ThreadManager::CreateThread(nn::os::ThreadType*, void (*)(void*), void*, void*, unsigned long, int, int)+0x29c (past its end)
     m5+150818 nn::os::detail::ThreadManagerImplByHorizon::CreateThread(nn::os::ThreadType*, void (*)(nn::os::ThreadType*), int)+0x3f0 (past its end)
 
-thread 0000000000002f88
+thread 000000000000cb4d
   name "BaseProcExecutor4"
   pc m5+180ecc svc 0x34
-  lr m5+1443a0 nn::os::WaitLightEvent(nn::os::LightEventType*)+0x40
+  lr m5+1467f0 nn::os::ReceiveLightMessageQueue(unsigned long*, nn::os::LightMessageQueueType*)+0xb0
   backtrace:
-    m1+4c4dff0
-    m1+4c4d7a8
-    m1+4c5005c
-    m1+4c50114
+    m1+4c500f4
     m1+46d2260
     m5+149cd0 nn::os::detail::ThreadManager::CreateThread(nn::os::ThreadType*, void (*)(void*), void*, void*, unsigned long, int, int)+0x29c (past its end)
     m5+150818 nn::os::detail::ThreadManagerImplByHorizon::CreateThread(nn::os::ThreadType*, void (*)(nn::os::ThreadType*), int)+0x3f0 (past its end)
 
-thread 0000000000002f89
+thread 000000000000cb4e
   name "BaseProcExecutor5"
   pc m5+180ecc svc 0x34
-  lr m5+1443a0 nn::os::WaitLightEvent(nn::os::LightEventType*)+0x40
+  lr m5+1467f0 nn::os::ReceiveLightMessageQueue(unsigned long*, nn::os::LightMessageQueueType*)+0xb0
   backtrace:
-    m1+4c4dff0
-    m1+4c4d7a8
-    m1+4c5005c
-    m1+4c50114
+    m1+4c500f4
     m1+46d2260
     m5+149cd0 nn::os::detail::ThreadManager::CreateThread(nn::os::ThreadType*, void (*)(void*), void*, void*, unsigned long, int, int)+0x29c (past its end)
     m5+150818 nn::os::detail::ThreadManagerImplByHorizon::CreateThread(nn::os::ThreadType*, void (*)(nn::os::ThreadType*), int)+0x3f0 (past its end)
 
-thread 0000000000002f8a
+thread 000000000000cb4f
   name "SceneLowPriority"
   pc m5+180ecc svc 0x34
   lr m5+1467f0 nn::os::ReceiveLightMessageQueue(unsigned long*, nn::os::LightMessageQueueType*)+0xb0
@@ -623,7 +570,7 @@ thread 0000000000002f8a
     m5+149cd0 nn::os::detail::ThreadManager::CreateThread(nn::os::ThreadType*, void (*)(void*), void*, void*, unsigned long, int, int)+0x29c (past its end)
     m5+150818 nn::os::detail::ThreadManagerImplByHorizon::CreateThread(nn::os::ThreadType*, void (*)(nn::os::ThreadType*), int)+0x3f0 (past its end)
 
-thread 0000000000002f8c
+thread 000000000000cb51
   name "HashCalcThread"
   pc m5+180ecc svc 0x34
   lr m5+1467f0 nn::os::ReceiveLightMessageQueue(unsigned long*, nn::os::LightMessageQueueType*)+0xb0
@@ -633,7 +580,7 @@ thread 0000000000002f8c
     m5+149cd0 nn::os::detail::ThreadManager::CreateThread(nn::os::ThreadType*, void (*)(void*), void*, void*, unsigned long, int, int)+0x29c (past its end)
     m5+150818 nn::os::detail::ThreadManagerImplByHorizon::CreateThread(nn::os::ThreadType*, void (*)(nn::os::ThreadType*), int)+0x3f0 (past its end)
 
-thread 0000000000002f8e
+thread 000000000000cb53
   pc m5+180cfc svc 0x1c
   lr m5+151760 nn::os::detail::InternalConditionVariableImplByHorizon::Wait(nn::os::detail::InternalCriticalSection*)+0x4c
   backtrace:
@@ -643,7 +590,18 @@ thread 0000000000002f8e
     m5+149cd0 nn::os::detail::ThreadManager::CreateThread(nn::os::ThreadType*, void (*)(void*), void*, void*, unsigned long, int, int)+0x29c (past its end)
     m5+150818 nn::os::detail::ThreadManagerImplByHorizon::CreateThread(nn::os::ThreadType*, void (*)(nn::os::ThreadType*), int)+0x3f0 (past its end)
 
-thread 0000000000002f8f
+thread 000000000000cb54
+  name "nn.npln.Worker"
+  pc m5+180cec svc 0x1a
+  lr m5+151f18 nn::os::detail::InternalCriticalSectionImplByHorizon::Enter()+0x74
+  backtrace:
+    m5+147548 nn::os::LockMutex(nn::os::MutexType*)+0x38
+    m5+8e888 nn::async::detail::ExecutionScheduler::DequeueAndCall(nn::os::EventType*)+0xa8
+    m5+91c10 nn::async::QueuingExecutor::LoopExecution()+0x50
+    m1+96db4
+    m5+150818 nn::os::detail::ThreadManagerImplByHorizon::CreateThread(nn::os::ThreadType*, void (*)(nn::os::ThreadType*), int)+0x3f0 (past its end)
+
+thread 000000000000cb55
   name "nn.npln.Worker"
   pc m5+180cd0 svc 0x18
   lr m5+1500e8 nn::os::detail::MultiWaitImplByHorizon::WaitSynchronizationN(int*, int, unsigned int*, int, long)+0x28
@@ -659,18 +617,7 @@ thread 0000000000002f8f
     m1+96db4
     m5+150818 nn::os::detail::ThreadManagerImplByHorizon::CreateThread(nn::os::ThreadType*, void (*)(nn::os::ThreadType*), int)+0x3f0 (past its end)
 
-thread 0000000000002f90
-  name "nn.npln.Worker"
-  pc m5+180cec svc 0x1a
-  lr m5+151f18 nn::os::detail::InternalCriticalSectionImplByHorizon::Enter()+0x74
-  backtrace:
-    m5+147548 nn::os::LockMutex(nn::os::MutexType*)+0x38
-    m5+8e888 nn::async::detail::ExecutionScheduler::DequeueAndCall(nn::os::EventType*)+0xa8
-    m5+91c10 nn::async::QueuingExecutor::LoopExecution()+0x50
-    m1+96db4
-    m5+150818 nn::os::detail::ThreadManagerImplByHorizon::CreateThread(nn::os::ThreadType*, void (*)(nn::os::ThreadType*), int)+0x3f0 (past its end)
-
-thread 0000000000002f91
+thread 000000000000cb56
   name "npln-grpc default-executor"
   pc m5+180cfc svc 0x1c
   lr m5+151760 nn::os::detail::InternalConditionVariableImplByHorizon::Wait(nn::os::detail::InternalCriticalSection*)+0x4c
@@ -679,7 +626,7 @@ thread 0000000000002f91
     m1+1e4e90
     m5+150818 nn::os::detail::ThreadManagerImplByHorizon::CreateThread(nn::os::ThreadType*, void (*)(nn::os::ThreadType*), int)+0x3f0 (past its end)
 
-thread 0000000000002f92
+thread 000000000000cb57
   name "npln-grpc resolver-executor"
   pc m5+180cfc svc 0x1c
   lr m5+151760 nn::os::detail::InternalConditionVariableImplByHorizon::Wait(nn::os::detail::InternalCriticalSection*)+0x4c
@@ -688,15 +635,16 @@ thread 0000000000002f92
     m1+1e4e90
     m5+150818 nn::os::detail::ThreadManagerImplByHorizon::CreateThread(nn::os::ThreadType*, void (*)(nn::os::ThreadType*), int)+0x3f0 (past its end)
 
-thread 0000000000002f93
+thread 000000000000cb58
   name "npln-grpc grpc_global_timer"
   pc m5+180cfc svc 0x1c
-  lr m5+151760 nn::os::detail::InternalConditionVariableImplByHorizon::Wait(nn::os::detail::InternalCriticalSection*)+0x4c
+  lr m5+1517ec nn::os::detail::InternalConditionVariableImplByHorizon::TimedWait(nn::os::detail::InternalCriticalSection*, nn::os::detail::TimeoutHelper const&)+0x68
   backtrace:
-    m5+153990 pthread_cond_wait+0x30
-    m1+1e4e90
+    m5+1478b4 nn::os::SdkConditionVariableType::TimedWait(nn::os::SdkMutexType&, nn::TimeSpan)+0x68
+    m5+153aa0 pthread_cond_timedwait+0xd0 (past its end)
+    m1+1e4e7c
 
-thread 0000000000002f94
+thread 000000000000cb59
   name "nn.npln.GrpcDispatcher"
   pc m5+180d24 svc 0x21
   lr m5+160a68 nn::sf::hipc::SendSyncRequest(nn::svc::Handle, void*, unsigned long)+0x38
@@ -706,7 +654,7 @@ thread 0000000000002f94
     m5+16e660 nn::socket::detail::Poll(pollfd*, unsigned long, int)+0xf0
     m1+1acea0
 
-thread 0000000000002f95
+thread 000000000000cb5a
   name "Pia ReceiveThreadStream"
   pc m5+180cfc svc 0x1c
   lr m5+1517ec nn::os::detail::InternalConditionVariableImplByHorizon::TimedWait(nn::os::detail::InternalCriticalSection*, nn::os::detail::TimeoutHelper const&)+0x68
@@ -714,7 +662,7 @@ thread 0000000000002f95
     m5+144184 nn::os::TimedWaitEvent(nn::os::EventType*, nn::TimeSpan)+0x84
     m1+9a4628
 
-thread 0000000000002f96
+thread 000000000000cb5b
   name "Pia SendThreadStream"
   pc m5+180cfc svc 0x1c
   lr m5+1517ec nn::os::detail::InternalConditionVariableImplByHorizon::TimedWait(nn::os::detail::InternalCriticalSection*, nn::os::detail::TimeoutHelper const&)+0x68
@@ -722,24 +670,23 @@ thread 0000000000002f96
     m5+144184 nn::os::TimedWaitEvent(nn::os::EventType*, nn::TimeSpan)+0x84
     m1+9a4628
 
-thread 0000000000002f98
+thread 000000000000cb5d
   name "npln-grpc grpc_global_timer"
   pc m5+180cfc svc 0x1c
-  lr m5+1517ec nn::os::detail::InternalConditionVariableImplByHorizon::TimedWait(nn::os::detail::InternalCriticalSection*, nn::os::detail::TimeoutHelper const&)+0x68
+  lr m5+151760 nn::os::detail::InternalConditionVariableImplByHorizon::Wait(nn::os::detail::InternalCriticalSection*)+0x4c
   backtrace:
-    m5+1478b4 nn::os::SdkConditionVariableType::TimedWait(nn::os::SdkMutexType&, nn::TimeSpan)+0x68
-    m5+153aa0 pthread_cond_timedwait+0xd0 (past its end)
-    m1+1e4e7c
+    m5+153990 pthread_cond_wait+0x30
+    m1+1e4e90
 
-thread 0000000000002f9a
-  name "Thread_0x0000007CEB5051A0"
+thread 000000000000cb5f
+  name "Thread_0x00000021609051A0"
   pc m5+180c2c svc 0xb
   lr m3+537c nn::pctl::EndFreeCommunication()+0x3dc (past its end)
   backtrace:
     m5+149cd0 nn::os::detail::ThreadManager::CreateThread(nn::os::ThreadType*, void (*)(void*), void*, void*, unsigned long, int, int)+0x29c (past its end)
     m5+150818 nn::os::detail::ThreadManagerImplByHorizon::CreateThread(nn::os::ThreadType*, void (*)(nn::os::ThreadType*), int)+0x3f0 (past its end)
 
-thread 0000000000002f9c
+thread 000000000000cb61
   name "Nfp"
   pc m5+180ecc svc 0x34
   lr m5+1467f0 nn::os::ReceiveLightMessageQueue(unsigned long*, nn::os::LightMessageQueueType*)+0xb0
@@ -749,7 +696,7 @@ thread 0000000000002f9c
     m5+149cd0 nn::os::detail::ThreadManager::CreateThread(nn::os::ThreadType*, void (*)(void*), void*, void*, unsigned long, int, int)+0x29c (past its end)
     m5+150818 nn::os::detail::ThreadManagerImplByHorizon::CreateThread(nn::os::ThreadType*, void (*)(nn::os::ThreadType*), int)+0x3f0 (past its end)
 
-thread 0000000000002f9d
+thread 000000000000cb62
   name "PlacementMgr"
   pc m5+180ecc svc 0x34
   lr m5+1467f0 nn::os::ReceiveLightMessageQueue(unsigned long*, nn::os::LightMessageQueueType*)+0xb0
@@ -760,233 +707,233 @@ thread 0000000000002f9d
     m5+150818 nn::os::detail::ThreadManagerImplByHorizon::CreateThread(nn::os::ThreadType*, void (*)(nn::os::ThreadType*), int)+0x3f0 (past its end)
 
 memory (address size type attr perm, xN for joined regions):
-0000000d6966c000 0000001000 0c 00 03
-0000000ddc533000 0000001000 0c 00 03
-0000000ebfdfd000 0000001000 0c 00 03
-0000000ff28a8000 0000001000 0c 00 03
-00000010b370d000 0000001000 0c 00 03
-00000012938fb000 0000001000 0c 00 03
-00000015f2112000 0000001000 0c 00 03
-00000017671b8000 0000001000 0c 00 03
-0000001a3b67e000 0000020000 0b 00 03
-0000001a3c44a000 0000080000 0b 00 03
-0000001a3c692000 0000001000 0b 00 03
-0000001a3e1f5000 0000011000 0b 00 03
-0000001a3f892000 0000008000 0b 00 03
-0000001a41373000 0000004000 0b 00 03
-0000001a43b5c000 0000080000 0b 00 03
-0000001a43eea000 0000001000 0b 00 03
-0000001a4485f000 0000020000 0b 00 03
-0000001a48e59000 0000014000 0b 00 03
-0000001a4c11d000 0000001000 0b 00 03
-0000001a4d610000 0000080000 0b 00 03
-0000001a515e4000 0000020000 0b 00 03
-0000001a5198d000 0000010000 0b 00 03
-0000001a527e5000 0000004000 0b 00 03
-0000001a53cae000 0000010000 0b 00 03
-0000001a53fcc000 0000040000 0b 00 03
-0000001a55e74000 0000080000 0b 00 03
-0000001a585bb000 0000040000 0b 00 03
-0000001a5b157000 0000040000 0b 00 03
-0000001a5b41f000 0000080000 0b 00 03
-0000001a5ddd1000 0000050000 0b 00 03
-0000001a60c1a000 0000010000 0b 00 03
-0000001a6162e000 0000100000 0b 00 03
-0000001a61c3e000 0000003000 0b 00 03
-0000001a62b3d000 0000020000 0b 00 03
-0000001a63551000 0000040000 0b 00 03
-0000001a672e8000 0000001000 0b 00 03
-0000001a67b24000 0000004000 0b 00 03
-0000001a6880e000 0000080000 0b 00 03
-0000001a6d94d000 0000010000 0b 00 03
-0000001a6f5e4000 0000014000 0b 00 03
-0000001a724e1000 0000008000 0b 00 03
-0000001a7a773000 0000010000 0b 00 03
-0000001a7da69000 0000080000 0b 00 03
-0000001a7fabc000 0000010000 0b 00 03
-0000001a847b5000 0000005000 0b 00 03
-0000001a85119000 0000010000 0b 00 03
-0000001a8527c000 0000080000 0b 00 03
-0000001a85cca000 0000080000 0b 00 03
-0000001a8a498000 0000008000 0b 00 03
-0000001a8bea0000 0000005000 0b 00 03
-0000001a8c32c000 0000008000 0b 00 03
-0000001a8cd4c000 0000040000 0b 00 03
-0000001a8e320000 0000040000 0b 00 03
-0000001a8f224000 0000080000 0b 00 03
-0000001a95632000 0000010000 0b 00 03
-0000001a96ce0000 0000014000 0b 00 03
-0000001a97a64000 0000020000 0b 00 03
-0000001a98279000 0000004000 0b 00 03
-0000001a9918b000 0000080000 0b 00 03
-0000001a9f51e000 0000040000 0b 00 03
-0000001aa1e37000 0000010000 0b 00 03
-0000001aa3b9a000 0000080000 0b 00 03
-0000001aa5cf4000 0000008000 0b 00 03
-0000001aa8961000 0000010000 0b 00 03
-0000001aaa2ac000 0000040000 0b 00 03
-0000001aab914000 0000080000 0b 00 03
-0000001aad52b000 0000004000 0b 00 03
-0000001aaff90000 0000040000 0b 00 03
-0000001ab49ce000 0000014000 0b 00 03
-0000001ab5445000 0000020000 0b 00 03
-0000001b67000000 000070e000 05 68 03 x9
-0000001b6770e000 0000003000 05 01 00
-0000001b67711000 00131b2000 05 6c 03 x17
-0000001b7a8c3000 0000010000 05 01 00
-0000001b7a8d3000 000000f000 05 00 03
-0000001b7a8e2000 0000001000 05 01 00
-0000001b7a8e3000 00000d7000 05 00 03
-0000001b7a9ba000 0000080000 05 01 00
-0000001b7aa3a000 0000001000 05 00 03
-0000001b7aa3b000 0000080000 05 01 00
-0000001b7aabb000 0000001000 05 00 03
-0000001b7aabc000 0000080000 05 01 00
-0000001b7ab3c000 0000001000 05 00 03
-0000001b7ab3d000 0000080000 05 01 00
-0000001b7abbd000 0000001000 05 00 03
-0000001b7abbe000 0000080000 05 01 00
-0000001b7ac3e000 01bfc0c000 05 68 03 x2189
-0000001d3a84a000 0000014000 05 01 00
-0000001d3a85e000 0000001000 05 00 03
-0000001d3a85f000 0000014000 05 01 00
-0000001d3a873000 0000001000 05 00 03
-0000001d3a874000 0000014000 05 01 00
-0000001d3a888000 0000001000 05 00 03
-0000001d3a889000 0000014000 05 01 00
-0000001d3a89d000 0001f5d000 05 00 03
-0000001d3c7fa000 0000001000 05 01 00
-0000001d3c7fb000 0000001000 05 00 03
-0000001d3c7fc000 0000004000 05 01 00
-0000001d3c800000 0000201000 05 00 03
-0000001d3ca01000 0000001000 05 01 00
-0000001d3ca02000 0000001000 05 00 03
-0000001d3ca03000 0000004000 05 01 00
-0000001d3ca07000 001fccc000 05 68 03 x66
-0000001d5c6d3000 0000020000 05 01 00
-0000001d5c6f3000 0000032000 05 00 03
-0000001d5c725000 0000050000 05 01 00
-0000001d5c775000 0000063000 05 00 03
-0000001d5c7d8000 0000040000 05 01 00
-0000001d5c818000 0000001000 05 00 03
-0000001d5c819000 0000040000 05 01 00
-0000001d5c859000 0000001000 05 00 03
-0000001d5c85a000 0000040000 05 01 00
-0000001d5c89a000 0000001000 05 00 03
-0000001d5c89b000 0000040000 05 01 00
-0000001d5c8db000 0000001000 05 00 03
-0000001d5c8dc000 0000040000 05 01 00
-0000001d5c91c000 0000001000 05 00 03
-0000001d5c91d000 0000040000 05 01 00
-0000001d5c95d000 000db9d000 05 68 03 x1293
-0000001d6a4fa000 0000040000 05 01 00
-0000001d6a53a000 0000118000 05 00 03
-0000001d6a652000 0000040000 05 01 00
-0000001d6a692000 0000a4f000 05 68 03 x91
-0000001d6b0e1000 0000040000 05 01 00
-0000001d6b121000 00007fc000 05 60 03 x5
-0000001d6b91d000 0000020000 05 01 00
-0000001d6b93d000 0005a6c000 05 68 03 x5
-0000001d713a9000 0000020000 05 01 00
-0000001d713c9000 0002208000 05 60 03 x3
-0000001d735d1000 0000008000 05 01 00
-0000001d735d9000 00045c4000 05 68 03 x57
-0000001d77b9d000 0000020000 05 01 00
-0000001d77bbd000 0005d8a000 05 04 03 x3
-0000001d7d947000 00002ad000 05 01 00
-0000001d7dbf4000 0000dd4000 05 04 03 x5
-0000001d7e9c8000 0000004000 05 01 00
-0000001d7e9cc000 0000001000 05 00 03
-0000001d7e9cd000 0000005000 05 01 00
-0000001d7e9d2000 00008e0000 05 04 03 x59
-0000001d7f2b2000 0000008000 05 01 00
-0000001d7f2ba000 00002fc000 05 00 03
-0000001d7f5b6000 0000008000 05 01 00
-0000001d7f5be000 00002c7000 05 68 03 x13
-0000001d7f885000 0000008000 05 01 00
-0000001d7f88d000 0000302000 05 00 03
-0000001d7fb8f000 0000010000 05 01 00
-0000001d7fb9f000 0000074000 05 00 03
-0000001d7fc13000 0000005000 05 01 00
-0000001d7fc18000 0000020000 05 00 03
-0000001d7fc38000 0000010000 05 01 00
-0000001d7fc48000 0000087000 05 00 03
-0000001d7fccf000 0000011000 05 01 00
-0000001d7fce0000 0000f46000 05 00 03
-0000001d80c26000 0000010000 05 01 00
-0000001d80c36000 0000002000 05 00 03
-0000001d80c38000 0000010000 05 01 00
-0000001d80c48000 000000f000 05 00 03
-0000001d80c57000 0000010000 05 01 00
-0000001d80c67000 0000001000 05 00 03
-0000001d80c68000 0000010000 05 01 00
-0000001d80c78000 0000003000 05 00 03
-0000001d80c7b000 0000010000 05 01 00
-0000001d80c8b000 0000007000 05 00 03
-0000001d80c92000 0000010000 05 01 00
-0000001d80ca2000 0000018000 05 00 03
-0000001d80cba000 0000010000 05 01 00
-0000001d80cca000 000394d000 05 00 03
-0000001d84617000 0000020000 05 01 00
-0000001d84637000 0000623000 05 00 03
-0000001d84c5a000 0000004000 05 01 00
-0000001d84c5e000 00001ef000 05 00 03
-0000001d84e4d000 0000020000 05 01 00
-0000001d84e6d000 00006c5000 05 00 03
-0000001d85532000 0000080000 05 01 00
-0000001d855b2000 0001c64000 05 04 03 x3
-0000001d87216000 0000080000 05 01 00
-0000001d87296000 0000001000 05 00 03
-0000001d87297000 0000080000 05 01 00
-0000001d87317000 0000001000 05 00 03
-0000001d87318000 0000080000 05 01 00
-0000001d87398000 0000001000 05 00 03
-0000001d87399000 0000080000 05 01 00
-0000001d87419000 0000001000 05 00 03
-0000001d8741a000 0000080000 05 01 00
-0000001d8749a000 0000001000 05 00 03
-0000001d8749b000 0000080000 05 01 00
-0000001d8751b000 0000001000 05 00 03
-0000001d8751c000 0000080000 05 01 00
-0000001d8759c000 0012264000 05 00 03
-0000002b1d800000 0000001000 05 00 03
-0000004ef5eb0000 0000001000 06 00 01
-00000060d37b0000 0000040000 06 00 01
-0000006ab3c00000 0002a00000 06 00 01
-0000007ce5000000 0000003000 03 00 05
-0000007ce5003000 0000001000 03 00 01
-0000007ce5004000 000000c000 04 10 01
-0000007ce5010000 0000010000 04 00 03
-0000007ce5020000 000501d000 03 00 05
-0000007cea03d000 0000c87000 03 00 01
-0000007ceacc4000 000073c000 04 10 03 x2
-0000007ceb400000 0000040000 03 00 05
-0000007ceb440000 0000040000 03 00 01
-0000007ceb480000 0000080000 04 00 03
-0000007ceb500000 0000008000 03 00 05
-0000007ceb508000 0000004000 03 00 01
-0000007ceb50c000 000002a000 04 00 03
-0000007ceb536000 0000008000 04 01 00
-0000007ceb53e000 0001002000 04 00 03
-0000007cec540000 0000002000 03 00 05
-0000007cec542000 0000002000 03 00 00
-0000007cec544000 0000001000 03 00 01
-0000007cec545000 0000003000 03 00 00
-0000007cec548000 0000003000 04 00 03
-0000007cec54b000 0000004000 04 01 00
-0000007cec54f000 0000001000 04 00 03
-0000007cec550000 00007b7000 03 00 05
-0000007cecd07000 00005f0000 03 00 01
-0000007ced2f7000 0000059000 04 10 01
-0000007ced350000 0000014000 04 00 03
-0000007ced364000 0000001000 04 01 00
-0000007ced365000 0000087000 04 01 03 x2
-0000007ced3ec000 0000002000 04 01 01
-0000007ced3ee000 0000152000 04 00 03
+000000215a400000 0000003000 03 00 05
+000000215a403000 0000001000 03 00 01
+000000215a404000 000000c000 04 10 01
+000000215a410000 0000010000 04 00 03
+000000215a420000 000501d000 03 00 05
+000000215f43d000 0000c87000 03 00 01
+00000021600c4000 000073c000 04 10 03 x2
+0000002160800000 0000040000 03 00 05
+0000002160840000 0000040000 03 00 01
+0000002160880000 0000080000 04 00 03
+0000002160900000 0000008000 03 00 05
+0000002160908000 0000004000 03 00 01
+000000216090c000 000002a000 04 00 03
+0000002160936000 0000008000 04 01 00
+000000216093e000 0001002000 04 00 03
+0000002161940000 0000002000 03 00 05
+0000002161942000 0000002000 03 00 00
+0000002161944000 0000001000 03 00 01
+0000002161945000 0000003000 03 00 00
+0000002161948000 0000003000 04 00 03
+000000216194b000 0000004000 04 01 00
+000000216194f000 0000001000 04 00 03
+0000002161950000 00007b7000 03 00 05
+0000002162107000 00005f0000 03 00 01
+00000021626f7000 0000059000 04 10 01
+0000002162750000 0000014000 04 00 03
+0000002162764000 0000001000 04 01 00
+0000002162765000 0000087000 04 01 03 x2
+00000021627ec000 0000002000 04 01 01
+00000021627ee000 0000152000 04 00 03
+0000002ab0fc0000 0000040000 06 00 01
+00000031a3c00000 0000712000 05 68 03 x9
+00000031a4312000 0000003000 05 01 00
+00000031a4315000 00131ae000 05 6c 03 x16
+00000031b74c3000 0000010000 05 01 00
+00000031b74d3000 000000f000 05 00 03
+00000031b74e2000 0000001000 05 01 00
+00000031b74e3000 00000d7000 05 00 03
+00000031b75ba000 0000080000 05 01 00
+00000031b763a000 0000001000 05 00 03
+00000031b763b000 0000080000 05 01 00
+00000031b76bb000 0000001000 05 00 03
+00000031b76bc000 0000080000 05 01 00
+00000031b773c000 0000001000 05 00 03
+00000031b773d000 0000080000 05 01 00
+00000031b77bd000 0000001000 05 00 03
+00000031b77be000 0000080000 05 01 00
+00000031b783e000 01bfc0c000 05 68 03 x2061
+000000337744a000 0000014000 05 01 00
+000000337745e000 0000001000 05 00 03
+000000337745f000 0000014000 05 01 00
+0000003377473000 0000001000 05 00 03
+0000003377474000 0000014000 05 01 00
+0000003377488000 0000001000 05 00 03
+0000003377489000 0000014000 05 01 00
+000000337749d000 0001f5d000 05 00 03
+00000033793fa000 0000001000 05 01 00
+00000033793fb000 0000001000 05 00 03
+00000033793fc000 0000004000 05 01 00
+0000003379400000 0000201000 05 00 03
+0000003379601000 0000001000 05 01 00
+0000003379602000 0000001000 05 00 03
+0000003379603000 0000004000 05 01 00
+0000003379607000 001fccc000 05 68 03 x66
+00000033992d3000 0000020000 05 01 00
+00000033992f3000 0000032000 05 00 03
+0000003399325000 0000050000 05 01 00
+0000003399375000 0000063000 05 00 03
+00000033993d8000 0000040000 05 01 00
+0000003399418000 0000001000 05 00 03
+0000003399419000 0000040000 05 01 00
+0000003399459000 0000001000 05 00 03
+000000339945a000 0000040000 05 01 00
+000000339949a000 0000001000 05 00 03
+000000339949b000 0000040000 05 01 00
+00000033994db000 0000001000 05 00 03
+00000033994dc000 0000040000 05 01 00
+000000339951c000 0000001000 05 00 03
+000000339951d000 0000040000 05 01 00
+000000339955d000 000db9d000 05 68 03 x1081
+00000033a70fa000 0000040000 05 01 00
+00000033a713a000 0000118000 05 00 03
+00000033a7252000 0000040000 05 01 00
+00000033a7292000 0000a48000 05 68 03 x91
+00000033a7cda000 0000040000 05 01 00
+00000033a7d1a000 00007fc000 05 60 03 x5
+00000033a8516000 0000020000 05 01 00
+00000033a8536000 0005a73000 05 68 03 x5
+00000033adfa9000 0000020000 05 01 00
+00000033adfc9000 0002208000 05 60 03 x3
+00000033b01d1000 0000008000 05 01 00
+00000033b01d9000 00045c4000 05 68 03 x57
+00000033b479d000 0000020000 05 01 00
+00000033b47bd000 0005d8a000 05 04 03 x3
+00000033ba547000 00002ad000 05 01 00
+00000033ba7f4000 0000dd4000 05 04 03 x5
+00000033bb5c8000 0000004000 05 01 00
+00000033bb5cc000 0000001000 05 00 03
+00000033bb5cd000 0000005000 05 01 00
+00000033bb5d2000 00008e0000 05 04 03 x59
+00000033bbeb2000 0000008000 05 01 00
+00000033bbeba000 00002fc000 05 00 03
+00000033bc1b6000 0000008000 05 01 00
+00000033bc1be000 00002c7000 05 68 03 x13
+00000033bc485000 0000008000 05 01 00
+00000033bc48d000 0000302000 05 00 03
+00000033bc78f000 0000010000 05 01 00
+00000033bc79f000 0000074000 05 00 03
+00000033bc813000 0000005000 05 01 00
+00000033bc818000 0000020000 05 00 03
+00000033bc838000 0000010000 05 01 00
+00000033bc848000 0000087000 05 00 03
+00000033bc8cf000 0000011000 05 01 00
+00000033bc8e0000 0000f46000 05 00 03
+00000033bd826000 0000010000 05 01 00
+00000033bd836000 0000002000 05 00 03
+00000033bd838000 0000010000 05 01 00
+00000033bd848000 000000f000 05 00 03
+00000033bd857000 0000010000 05 01 00
+00000033bd867000 0000001000 05 00 03
+00000033bd868000 0000010000 05 01 00
+00000033bd878000 0000003000 05 00 03
+00000033bd87b000 0000010000 05 01 00
+00000033bd88b000 0000007000 05 00 03
+00000033bd892000 0000010000 05 01 00
+00000033bd8a2000 00000d4000 05 00 03
+00000033bd976000 0000010000 05 01 00
+00000033bd986000 0003891000 05 00 03
+00000033c1217000 0000020000 05 01 00
+00000033c1237000 0000623000 05 00 03
+00000033c185a000 0000004000 05 01 00
+00000033c185e000 00001ef000 05 00 03
+00000033c1a4d000 0000020000 05 01 00
+00000033c1a6d000 00006c5000 05 00 03
+00000033c2132000 0000080000 05 01 00
+00000033c21b2000 0001c64000 05 04 03 x3
+00000033c3e16000 0000080000 05 01 00
+00000033c3e96000 0000001000 05 00 03
+00000033c3e97000 0000080000 05 01 00
+00000033c3f17000 0000001000 05 00 03
+00000033c3f18000 0000080000 05 01 00
+00000033c3f98000 0000001000 05 00 03
+00000033c3f99000 0000080000 05 01 00
+00000033c4019000 0000001000 05 00 03
+00000033c401a000 0000080000 05 01 00
+00000033c409a000 0000001000 05 00 03
+00000033c409b000 0000080000 05 01 00
+00000033c411b000 0000001000 05 00 03
+00000033c411c000 0000080000 05 01 00
+00000033c419c000 0012264000 05 00 03
+00000037704c7000 0000001000 06 00 01
+0000003d659e4000 0000001000 0c 00 03
+00000047b9787000 0000001000 0c 00 03
+00000049193b4000 0000001000 0c 00 03
+000000498fb09000 0000001000 0c 00 03
+00000049be4e0000 0000001000 0c 00 03
+00000049cbbab000 0000001000 0c 00 03
+0000004a72800000 0002a00000 06 00 01
+0000004b191dd000 0000001000 0c 00 03
+0000004c22684000 0000001000 0c 00 03
+00000052cead6000 0000010000 0b 00 03
+00000052cfb16000 0000040000 0b 00 03
+00000052d0691000 0000014000 0b 00 03
+00000052d1e41000 0000100000 0b 00 03
+00000052d38bd000 0000080000 0b 00 03
+00000052dd13c000 0000040000 0b 00 03
+00000052dfd6b000 0000010000 0b 00 03
+00000052e01d3000 0000020000 0b 00 03
+00000052e0252000 0000011000 0b 00 03
+00000052e1528000 0000010000 0b 00 03
+00000052e16b6000 0000004000 0b 00 03
+00000052e24bd000 0000080000 0b 00 03
+00000052e73fd000 0000005000 0b 00 03
+00000052e8dab000 0000004000 0b 00 03
+00000052ec947000 0000080000 0b 00 03
+00000052eede7000 0000004000 0b 00 03
+00000052f54b6000 0000080000 0b 00 03
+00000052f69a3000 0000010000 0b 00 03
+00000052f8511000 0000014000 0b 00 03
+00000052f8e31000 0000050000 0b 00 03
+00000052fc31a000 0000001000 0b 00 03
+00000052fcc46000 0000010000 0b 00 03
+00000052fcc73000 0000080000 0b 00 03
+00000052fcdee000 0000010000 0b 00 03
+00000052fe543000 0000008000 0b 00 03
+00000052fe959000 0000014000 0b 00 03
+00000052fe991000 0000004000 0b 00 03
+000000530089b000 0000010000 0b 00 03
+0000005304466000 0000040000 0b 00 03
+0000005307b07000 0000005000 0b 00 03
+0000005309319000 0000080000 0b 00 03
+0000005309d99000 0000008000 0b 00 03
+000000530a8ba000 0000020000 0b 00 03
+000000530f922000 0000040000 0b 00 03
+00000053134fb000 0000010000 0b 00 03
+0000005316297000 0000014000 0b 00 03
+00000053181fd000 0000001000 0b 00 03
+000000531aee6000 0000080000 0b 00 03
+000000531d822000 0000080000 0b 00 03
+000000531e269000 0000010000 0b 00 03
+000000531e472000 0000040000 0b 00 03
+000000531f7b8000 0000020000 0b 00 03
+0000005321198000 0000003000 0b 00 03
+000000532220b000 0000040000 0b 00 03
+000000532947e000 0000040000 0b 00 03
+000000532b52c000 0000080000 0b 00 03
+0000005330962000 0000080000 0b 00 03
+00000053314c0000 0000001000 0b 00 03
+00000053362d0000 0000008000 0b 00 03
+0000005337c41000 0000004000 0b 00 03
+0000005339a7b000 0000020000 0b 00 03
+000000533a9f5000 0000020000 0b 00 03
+000000533ab48000 0000010000 0b 00 03
+000000533c9fc000 0000040000 0b 00 03
+000000533d548000 0000008000 0b 00 03
+00000053427ff000 0000080000 0b 00 03
+0000005346701000 0000001000 0b 00 03
+000000534739e000 0000020000 0b 00 03
+0000005347825000 0000040000 0b 00 03
+000000534936e000 0000008000 0b 00 03
+000000534c0ff000 0000080000 0b 00 03
+000000534ce34000 0000080000 0b 00 03
+0000005ad3000000 0000001000 05 00 03
 0000008000000000 8000000000 10 00 00
 
 close 00000000
 
 pgl: opened
 will end process
-screenshot: 797953 bytes
+screenshot: 536423 bytes
