@@ -1,4 +1,4 @@
-// Reading a chlorine-creport record into what Chlorine shows: the crash, the faulting thread and the modules.
+// Reading a creport record into what Chlorine shows: the crash, the faulting thread and the modules.
 #include "record.h"
 
 #include <stdio.h>
@@ -352,7 +352,8 @@ bool recordWrite(FILE *f, const char *record, size_t length) {
 // ---- saved files ----------------------------------------------------------------------------------------------------
 
 bool recordIs(const char *text) {
-    return startsWith(text, "chlorine-creport ") || startsWith(text, "lastlight-creport ");
+    return startsWith(text, "chlorine-creport ") || startsWith(text, "lastlight-creport ") ||
+           startsWith(text, "kaihen-creport ");
 }
 
 // The length of the part before the crash. Without a crash, that's the whole text.

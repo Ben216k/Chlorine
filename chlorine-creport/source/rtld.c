@@ -5,8 +5,8 @@
 //      as "216 1 1 1". The region's first bytes are recorded either way
 //   2. attaches to that process with creport's debug calls and records: the debug events (the process, its threads,
 //      the exception), the crash's details and error code, the dying message, every thread's name, PC, LR and
-//      frame-pointer backtrace, the process's memory map, and the faulting thread's registers, stack, thread-local
-//      region and register-pointed memory
+//      frame-pointer backtrace, the process's memory map, and the faulting thread's registers, stack, IPC buffer and
+//      register-pointed memory
 //   3. closes the debug handle; when the third argument starts with '1' and the process is a game, takes a screenshot
 //   4. sends what it recorded as chlorine-creport.txt, with the screenshot, on a report with creport's error code and
 //      ErrorInfo fields: invisible for games, visible for other programs

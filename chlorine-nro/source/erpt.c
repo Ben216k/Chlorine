@@ -1,7 +1,8 @@
 // Reads and deletes the reports in the console's error log.
 //
 // chlorine-creport files each crash as an error report with a chlorine-creport.txt attachment, and sometimes a
-// screenshot. A report's other attachments are the system's logs, which are never opened.
+// screenshot. kaiHEN's own creport names the attachment crash-report.txt. A report's other attachments are the
+// system's logs, which are never opened.
 //
 // erpt:r (23.0.1):
 //   1  opens the manager
@@ -35,6 +36,7 @@
 #define MANAGER_ATTACHMENTS 6
 #define ATTACHMENT "chlorine-creport.txt"
 #define OLD_ATTACHMENT "lastlight-creport.txt"  // before 1.1.1
+#define KAIHEN_ATTACHMENT "crash-report.txt"
 #define SCREENSHOT "screenshot"
 
 char g_error[96];
@@ -70,7 +72,7 @@ static char *readAttachment(Service *erpt, const Id *id, size_t *out_length) {
     return data;
 }
 
-// Reads a report's chlorine-creport.txt and notes its screenshot's ID. NULL if it has no record.
+// Reads a report's record and notes its screenshot's ID. NULL if it has no record.
 static char *readRecord(Service *erpt, Service *manager, const Id *report, size_t *length, Report *r) {
     static u8 list[0x1000];
     static const u32 sizes[] = {0x58 * 8, 0x1000};
@@ -87,7 +89,8 @@ static char *readRecord(Service *erpt, Service *manager, const Id *report, size_
     for (u32 i = 0; i < count && (i + 1) * ENTRY_SIZE <= size; i++) {
         const u8 *entry = list + i * ENTRY_SIZE;
         if (!memcmp(entry + 0x1C, ATTACHMENT, sizeof ATTACHMENT) ||
-            !memcmp(entry + 0x1C, OLD_ATTACHMENT, sizeof OLD_ATTACHMENT)) {
+            !memcmp(entry + 0x1C, OLD_ATTACHMENT, sizeof OLD_ATTACHMENT) ||
+            !memcmp(entry + 0x1C, KAIHEN_ATTACHMENT, sizeof KAIHEN_ATTACHMENT)) {
             record = entry;
         } else if (!memcmp(entry + 0x1C, SCREENSHOT, sizeof SCREENSHOT)) {
             memcpy(r->screenshot.id, entry, sizeof r->screenshot.id);
