@@ -20,9 +20,10 @@ typedef struct {
 
 typedef struct {
     uint64_t program;  // the crashed process's program ID, or 0
+    char process[16];  // its process name, or empty
 } RecordInfo;
 
-// The program the record is for.
+// The process the record is for.
 RecordInfo recordInfo(const char *record, size_t length);
 
 // The lines shown for a record: the exception, PC and LR, the backtrace, and the modules. Returns how many were written.

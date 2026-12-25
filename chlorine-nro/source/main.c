@@ -4,6 +4,7 @@
 #include <string.h>
 
 #include "reports.h"
+#include "setup.h"
 
 // The console: 80 columns and 45 rows of 16-pixel characters.
 #define COLUMNS 80
@@ -44,14 +45,17 @@ static int g_current;
 static int g_scroll;  // the first line on the report screen
 static int g_top;     // the first report on the list screen
 static int g_option;  // the manage screen's 0 is the console and 1 is the SD card
+static bool g_others;  // the errors that aren't crashes are listed too
+static Setup g_setup;
 static char g_status[512];
 static const char *g_status_color = GREEN;
 
 // ---- counts and names -----------------------------------------------------------------------------------------------
 
+// Chlorine's own reports on the console.
 static int consoleCount(void) {
     int n = 0;
-    for (int i = 0; i < g_report_count; i++) n += g_reports[i].on_console;
+    for (int i = 0; i < g_report_count; i++) n += g_reports[i].kind == KIND_RECORD && g_reports[i].on_console;
     return n;
 }
 
@@ -68,6 +72,7 @@ static int bothCount(void) {
 }
 
 static const char *place(const Report *r) {
+    if (r->kind != KIND_RECORD) return r->kind == KIND_STOCK ? "(stock creport)" : "";
     if (!r->on_console) return "(only present on SD card)";
     return r->path[0] ? "(saved to SD card)" : "";
 }
@@ -106,6 +111,9 @@ static void drawList(void) {
     if (g_error[0]) {
         at(TITLE_ROW, MARGIN);
         printf(RED "%s" RESET, g_error);
+    } else if (g_setup.state == SETUP_BROKEN) {
+        at(TITLE_ROW, MARGIN);
+        printf(RED "%s" RESET, g_setup.message);
     }
     if (!g_report_count) {
         at(LIST_TOP, MARGIN);
@@ -138,6 +146,19 @@ static void drawManage(void) {
         at(LIST_TOP + i, MARGIN);
         printf("%s%s (%d)" RESET, g_option == i ? CYAN "> " : "  ", options[i], counts[i]);
     }
+    int row = LIST_TOP + 4;
+    at(row++, MARGIN);
+    printf(CYAN "Setup" RESET);
+    at(row++, MARGIN);
+    printf("creport    %s%s", g_setup.creport[0] ? g_setup.creport : "none of Chlorine's",
+           g_setup.built_in ? " (built into kaiHEN)" : "");
+    at(row++, MARGIN);
+    printf("kaiHEN     %s", g_setup.kaihen[0] ? g_setup.kaihen : "unknown version");
+    at(row++, MARGIN);
+    printf("LayeredFS  %s%s", g_setup.layeredfs ? "on" : "off", g_setup.layeredfs_live ? "" : " (from kaihen.ini)");
+    if (g_setup.state == SETUP_WORKS) return;
+    at(row + 1, MARGIN);
+    printf("%s%s" RESET, g_setup.state == SETUP_BROKEN ? RED : "", g_setup.message);
 }
 
 static void drawConfirm(void) {
@@ -147,7 +168,8 @@ static void drawConfirm(void) {
         const Report *r = &g_reports[g_current];
         snprintf(question, sizeof question, "Are you sure you want to delete this report from the %s?",
                  r->on_console ? "system error log" : "SD card");
-        if (r->on_console && !r->path[0]) snprintf(note, sizeof note, "(Report not saved to SD card yet)");
+        if (r->kind == KIND_RECORD && r->on_console && !r->path[0])
+            snprintf(note, sizeof note, "(Report not saved to SD card yet)");
     } else {
         const bool from_console = g_confirm == CONFIRM_CLEAR_CONSOLE;
         const int count = from_console ? console : card, only = count - both;
@@ -167,7 +189,7 @@ static void drawConfirm(void) {
 
 static void drawReportFooter(void) {
     const Report *r = &g_reports[g_current];
-    const char *const save = r->path[0] ? "" : "(A) Save to SD   ";
+    const char *const save = r->path[0] || r->kind != KIND_RECORD ? "" : "(A) Save to SD   ";
     const char *const scroll = r->line_count > BODY_ROWS ? "   (Up/Down) Scroll" : "";
     const char *const labels[] = {r->on_console ? "Delete from Console" : "Delete from SD", "Delete"};
     char line[160];
@@ -205,8 +227,11 @@ static void draw(void) {
     at(FOOTER_ROW, MARGIN);
     if (g_screen == SCREEN_MANAGE) {
         printf("(A) Select   (B) Back");
-    } else if (g_report_count) {
-        printf("(A) View   (X) Delete Report   (Y) Manage Reports");
+        return;
+    }
+    printf("%s(Y) Manage   (-) %s", g_report_count ? "(A) View   (X) Delete   " : "",
+           g_others ? "Hide Other Errors" : "Show All Errors");
+    if (g_report_count) {
         char position[32];
         snprintf(position, sizeof position, "(%d/%d)", g_current + 1, g_report_count);
         atRight(FOOTER_ROW, position);
@@ -242,8 +267,9 @@ static void deleteCurrent(void) {
     g_status_color = RED;
     if (deleted) {
         char name[WIDTH + 1];
-        title(r, " ", WIDTH - (int)(strlen("Crash report  deleted from .") + strlen(from)), name, sizeof name);
-        snprintf(g_status, sizeof g_status, "Crash report %s deleted from %s.", name, from);
+        const char *const what = r->kind == KIND_OTHER ? "" : "Crash report ";
+        title(r, " ", WIDTH - (int)(strlen(what) + strlen(" deleted from .") + strlen(from)), name, sizeof name);
+        snprintf(g_status, sizeof g_status, "%s%s deleted from %s.", what, name, from);
     } else if (from_console) {
         snprintf(g_status, sizeof g_status, "Couldn't delete the report from the console (%08X).", (unsigned)rc);
     } else {
@@ -260,7 +286,7 @@ static void clearAll(bool from_console) {
     uint32_t rc = 0;
     for (int i = 0; i < g_report_count; i++) {
         Report *r = &g_reports[i];
-        if (from_console && r->on_console) deleteFromConsole(r, &rc);
+        if (from_console && r->on_console && r->kind == KIND_RECORD) deleteFromConsole(r, &rc);
         if (!from_console && r->path[0]) deleteFromCard(r);
     }
     const int left = from_console ? consoleCount() : cardCount();
@@ -270,6 +296,31 @@ static void clearAll(bool from_console) {
     else snprintf(g_status, sizeof g_status, "%d crash report%s deleted from %s.", count, count == 1 ? "" : "s", from);
     g_screen = SCREEN_LIST;
     afterDeleting();
+}
+
+// Loads reports with what their names and times need open.
+static void withNames(void (*load)(void)) {
+    const bool ncm = R_SUCCEEDED(ncmInitialize());
+    const bool time = R_SUCCEEDED(timeInitialize());
+    load();
+    if (time) timeExit();
+    if (ncm) ncmExit();
+}
+
+// Lists or hides the errors that aren't crashes, and keeps the selected report selected.
+static void toggleOthers(void) {
+    at(FOOTER_ROW, MARGIN);
+    printf("%-*s", WIDTH, "Reading the error log...");
+    consoleUpdate(NULL);
+    Report selected = {0};
+    if (g_report_count) selected = g_reports[g_current];
+    g_others = !g_others;
+    if (g_others) withNames(loadOthers);
+    else dropOthers();
+    g_current = 0;
+    for (int i = 0; i < g_report_count; i++)
+        if (!memcmp(&g_reports[i].id, &selected.id, sizeof selected.id) && !strcmp(g_reports[i].path, selected.path))
+            g_current = i;
 }
 
 // ---- input ----------------------------------------------------------------------------------------------------------
@@ -303,12 +354,22 @@ static void updateReport(u64 down, int step) {
     } else if (down & HidNpadButton_X) {
         g_confirm = CONFIRM_DELETE;
         g_status[0] = 0;
-    } else if ((down & HidNpadButton_A) && !r->path[0]) {
+    } else if ((down & HidNpadButton_A) && r->kind == KIND_RECORD && !r->path[0]) {
         saveCurrent();
     }
 }
 
 static void updateList(u64 down, int step) {
+    if (down & HidNpadButton_Y) {
+        g_option = 0;
+        show(SCREEN_MANAGE);
+        return;
+    }
+    if (down & HidNpadButton_Minus) {
+        g_status[0] = 0;
+        toggleOthers();
+        return;
+    }
     if (!g_report_count) return;
     if (step && g_current + step >= 0 && g_current + step < g_report_count) {
         g_current += step;
@@ -319,9 +380,6 @@ static void updateList(u64 down, int step) {
     } else if (down & HidNpadButton_X) {
         g_confirm = CONFIRM_DELETE;
         g_status[0] = 0;
-    } else if (down & HidNpadButton_Y) {
-        g_option = 0;
-        show(SCREEN_MANAGE);
     }
 }
 
@@ -351,14 +409,16 @@ static void update(u64 down, int step) {
     else updateManage(down, step);
 }
 
-// Opens the newest report on the console, or the list if there are none.
+// Opens the newest crash on the console. The list comes first if there is none, if Chlorine didn't catch it, or if the
+// setup has a problem to show.
 static void start(void) {
-    g_screen = SCREEN_LIST;
-    for (int i = 0; i < g_report_count && g_screen == SCREEN_LIST; i++) {
-        if (!g_reports[i].on_console) continue;
-        g_current = i;
-        g_screen = SCREEN_REPORT;
-    }
+    int newest = 0;
+    while (newest < g_report_count && !g_reports[newest].on_console) newest++;
+    const bool crashed = newest < g_report_count;
+    const char *record = crashed ? g_reports[newest].text : NULL;
+    g_setup = checkSetup(record, crashed);
+    g_current = crashed ? newest : 0;
+    g_screen = record && g_setup.state != SETUP_BROKEN ? SCREEN_REPORT : SCREEN_LIST;
 }
 
 int main(void) {
@@ -373,12 +433,8 @@ int main(void) {
     printf("Reading crash reports...");
     consoleUpdate(NULL);
 
-    const bool ncm = R_SUCCEEDED(ncmInitialize());
-    const bool time = R_SUCCEEDED(timeInitialize());
-    loadConsole();
+    withNames(loadConsole);
     loadCard();
-    if (time) timeExit();
-    if (ncm) ncmExit();
     start();
 
     int held = 0;

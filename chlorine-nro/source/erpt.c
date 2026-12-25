@@ -1,10 +1,11 @@
 // Reads and deletes the reports in the console's error log.
 //
 // chlorine-creport files each crash as an error report with a chlorine-creport.txt attachment, and sometimes a
-// screenshot. kaiHEN's own creport names the attachment crash-report.txt. A report's other attachments are the
-// system's logs, which are never opened.
+// screenshot. kaiHEN's own creport names the attachment crash-report.txt, and the system's creport attaches an encrypted
+// dump, nxdmp.gz. The dump and the system's logs are never opened.
 //
 // erpt:r (23.0.1):
+//   0  opens a report object
 //   1  opens the manager
 //   2  opens an attachment object
 // The manager:
@@ -14,23 +15,29 @@
 //   3  deletes one report and its attachments: in the report ID
 //   6  lists a report's attachments: in the report ID, out u32 count, out buffer. Each is 0x3C bytes: the ID, u32 flags,
 //      u32 size at 0x18, the name at 0x1C
-// An attachment object:
-//   0  opens an attachment: in its ID
+// A report object and an attachment object:
+//   0  opens a report or attachment: in its ID
 //   1  reads: out u32 bytes read, out buffer
 //   4  closes it
 //   5  gets its size: out s64
 #include <switch.h>
 
+#include <stdarg.h>
 #include <stdlib.h>
 #include <string.h>
 #include <zlib.h>
 
+#include "error.h"
+#include "names.h"
 #include "reports.h"
 
 #define LIST_SIZE 0x15E8
 #define INFO_SIZE 0x70
 #define ENTRY_SIZE 0x3C
 #define MAX_RECORD (1u << 20)
+#define MAX_ERROR_LINES 32
+#define OPEN_REPORT 0
+#define OPEN_ATTACHMENT 2
 #define MANAGER_LIST 0
 #define MANAGER_DELETE 3
 #define MANAGER_ATTACHMENTS 6
@@ -38,15 +45,16 @@
 #define OLD_ATTACHMENT "lastlight-creport.txt"  // before 1.1.1
 #define KAIHEN_ATTACHMENT "crash-report.txt"
 #define SCREENSHOT "screenshot"
+#define STOCK_DUMP "nxdmp.gz"
 
 char g_error[96];
 
 // ---- requests -------------------------------------------------------------------------------------------------------
 
-// Reads a whole attachment. NULL if any step fails.
-static char *readAttachment(Service *erpt, const Id *id, size_t *out_length) {
+// Reads a whole report body or attachment. NULL if any step fails.
+static char *readObject(Service *erpt, u32 open, const Id *id, size_t *out_length) {
     Service object;
-    if (R_FAILED(serviceDispatch(erpt, 2, .out_num_objects = 1, .out_objects = &object))) return NULL;
+    if (R_FAILED(serviceDispatch(erpt, open, .out_num_objects = 1, .out_objects = &object))) return NULL;
     char *data = NULL;
     s64 size = 0;
     if (R_SUCCEEDED(serviceDispatchIn(&object, 0, *id)) && R_SUCCEEDED(serviceDispatchOut(&object, 5, size)) &&
@@ -72,8 +80,8 @@ static char *readAttachment(Service *erpt, const Id *id, size_t *out_length) {
     return data;
 }
 
-// Reads a report's record and notes its screenshot's ID. NULL if it has no record.
-static char *readRecord(Service *erpt, Service *manager, const Id *report, size_t *length, Report *r) {
+// Points `entries` at a report's attachment list and returns how many it has. The next call overwrites it.
+static u32 listAttachments(Service *manager, const Id *report, const u8 **entries) {
     static u8 list[0x1000];
     static const u32 sizes[] = {0x58 * 8, 0x1000};
     u32 count = 0, size = 0;
@@ -84,10 +92,17 @@ static char *readRecord(Service *erpt, Service *manager, const Id *report, size_
                                              .buffers = {{list, sizes[k]}})))
             size = sizes[k];
     }
+    *entries = list;
+    return count < size / ENTRY_SIZE ? count : size / ENTRY_SIZE;
+}
+
+// Reads a report's record, and notes its kind and its screenshot's ID. NULL if it has no record.
+static char *readRecord(Service *erpt, const u8 *entries, u32 count, size_t *length, Report *r) {
     const u8 *record = NULL;
+    r->kind = KIND_OTHER;
     r->has_screenshot = false;
-    for (u32 i = 0; i < count && (i + 1) * ENTRY_SIZE <= size; i++) {
-        const u8 *entry = list + i * ENTRY_SIZE;
+    for (u32 i = 0; i < count; i++) {
+        const u8 *entry = entries + i * ENTRY_SIZE;
         if (!memcmp(entry + 0x1C, ATTACHMENT, sizeof ATTACHMENT) ||
             !memcmp(entry + 0x1C, OLD_ATTACHMENT, sizeof OLD_ATTACHMENT) ||
             !memcmp(entry + 0x1C, KAIHEN_ATTACHMENT, sizeof KAIHEN_ATTACHMENT)) {
@@ -95,12 +110,16 @@ static char *readRecord(Service *erpt, Service *manager, const Id *report, size_
         } else if (!memcmp(entry + 0x1C, SCREENSHOT, sizeof SCREENSHOT)) {
             memcpy(r->screenshot.id, entry, sizeof r->screenshot.id);
             r->has_screenshot = true;
+        } else if (!memcmp(entry + 0x1C, STOCK_DUMP, sizeof STOCK_DUMP)) {
+            r->kind = KIND_STOCK;
         }
     }
     if (!record) return NULL;
     Id id;
     memcpy(id.id, record, sizeof id.id);
-    return readAttachment(erpt, &id, length);
+    char *text = readObject(erpt, OPEN_ATTACHMENT, &id, length);
+    if (text) r->kind = KIND_RECORD;
+    return text;
 }
 
 static Result openManager(Service *erpt, Service *manager) {
@@ -246,13 +265,14 @@ static bool nacpName(NacpStruct *nacp, char *out, size_t size) {
     return false;
 }
 
-// The game's name, or its program ID when it can't be read. For a game a loader ran inside another game's process,
-// it's the name of the game whose process it was.
-static void gameName(u64 program, char *out, size_t size) {
+// The program's name, or its ID when there's no name to read. For a game a loader ran inside another game's process,
+// it's the name of the game whose process it was. `process` is a system program's process name, or empty.
+static void programName(u64 program, const char *process, char *out, size_t size) {
+    if (systemName(program, process, out, size)) return;
     static NacpStruct nacp;
     char path[FS_MAX_PATH] = {0};
     u8 attributes = 0;
-    if (!program || !findControl(program, path, &attributes) || !readNacp(path, attributes, &nacp) ||
+    if (!program || systemProgram(program) || !findControl(program, path, &attributes) || !readNacp(path, attributes, &nacp) ||
         !nacpName(&nacp, out, size))
         snprintf(out, size, "%016lX", program);
 }
@@ -271,7 +291,71 @@ static void times(s64 written, char *when, size_t when_size, char *file, size_t 
 
 // ---- loading and deleting -------------------------------------------------------------------------------------------
 
-void loadConsole(void) {
+__attribute__((format(printf, 2, 3))) static void addLine(Report *r, const char *format, ...) {
+    if (r->line_count == MAX_ERROR_LINES) return;
+    Line *line = &r->lines[r->line_count++];
+    line->kind = LINE_TEXT;
+    va_list args;
+    va_start(args, format);
+    vsnprintf(line->text, sizeof line->text, format, args);
+    va_end(args);
+}
+
+static void addHeading(Report *r, const char *text) {
+    addLine(r, "%s", text);
+    r->lines[r->line_count - 1].kind = LINE_HEADING;
+}
+
+// A program ID field of a report's body, or 0.
+static u64 programField(const char *body, size_t length, const char *key) {
+    char id[24];
+    return errorField((const u8 *)body, length, key, id, sizeof id) ? strtoull(id, NULL, 16) : 0;
+}
+
+// Names and describes a report that has no record, from its body and its attachments' names.
+static void describeError(Service *erpt, const u8 *entries, u32 count, Report *r) {
+    r->lines = malloc(MAX_ERROR_LINES * sizeof *r->lines);
+    if (!r->lines) return;
+    size_t length = 0;
+    char *body = readObject(erpt, OPEN_REPORT, &r->id, &length);
+    char code[16] = "unknown", name[48] = "";
+    if (body) errorField((const u8 *)body, length, "ErrorCode", code, sizeof code);
+    const u64 program = body ? programField(body, length, "ProgramId") : 0;
+    const u64 running = body ? programField(body, length, "RunningApplicationId") : 0;
+    free(body);
+    if (program) programName(program, "", name, sizeof name);
+
+    if (r->kind == KIND_STOCK) {
+        snprintf(r->game, sizeof r->game, "%s", program ? name : "Unknown program");
+        addLine(r, "Chlorine's creport replacement wasn't installed or wasn't enabled when this");
+        addLine(r, "crash happened. This is the limited information provided by stock creport.");
+        addLine(r, "Check a replacement creport and a compatible kaiHEN are installed correctly.");
+    } else {
+        snprintf(r->game, sizeof r->game, "Error %s%s%s%s", code, program ? " (" : "", name, program ? ")" : "");
+        addHeading(r, "Not a Chlorine report");
+        addLine(r, "The system logged this error. This is all Chlorine can read from it.");
+    }
+    addLine(r, "%s", "");
+    addLine(r, "Error code  %s", code);
+    if (program) addLine(r, "Program     %s", name);
+    if (program) addLine(r, "Program ID  %016lx", program);
+    if (running && running != program) {
+        programName(running, "", name, sizeof name);
+        addLine(r, "Running     %s", name);
+    }
+    if (!count) return;
+    addLine(r, "%s", "");
+    addHeading(r, "Attachments");
+    for (u32 i = 0; i < count; i++) {
+        const u8 *entry = entries + i * ENTRY_SIZE;
+        u32 size;
+        memcpy(&size, entry + 0x18, sizeof size);
+        addLine(r, "  %-24.32s%u bytes", (const char *)entry + 0x1C, size);
+    }
+}
+
+// Adds the crashes in the error log, or everything else in it.
+static void load(bool others) {
     Service erpt, manager;
     Result rc = openManager(&erpt, &manager);
     if (R_FAILED(rc)) {
@@ -286,16 +370,31 @@ void loadConsole(void) {
         const u8 *info = infos + i * INFO_SIZE;
         Report r = {.on_console = true};
         memcpy(r.id.id, info + 4, sizeof r.id.id);
-        if (!(r.text = readRecord(&erpt, &manager, &r.id, &r.length, &r))) continue;
+        const u8 *entries;
+        const u32 attachments = listAttachments(&manager, &r.id, &entries);
+        r.text = readRecord(&erpt, entries, attachments, &r.length, &r);
+        if ((r.kind == KIND_OTHER) != others) {
+            free(r.text);
+            continue;
+        }
+        if (r.text) {
+            const RecordInfo crashed = recordInfo(r.text, r.length);
+            programName(crashed.program, crashed.process, r.game, sizeof r.game);
+        } else {
+            describeError(&erpt, entries, attachments, &r);
+        }
         s64 written;
         memcpy(&written, info + 0x40, sizeof written);
-        gameName(recordInfo(r.text, r.length).program, r.game, sizeof r.game);
         times(written, r.when, sizeof r.when, r.file_time, sizeof r.file_time);
         addReport(&r);
     }
     serviceClose(&manager);
     serviceClose(&erpt);
 }
+
+void loadConsole(void) { load(false); }
+
+void loadOthers(void) { load(true); }
 
 bool deleteFromConsole(Report *report, uint32_t *rc) {
     Service erpt, manager;
@@ -322,7 +421,7 @@ bool deleteFromConsole(Report *report, uint32_t *rc) {
 char *consoleScreenshot(const Report *report, size_t *length) {
     Service erpt;
     if (R_FAILED(smGetService(&erpt, "erpt:r"))) return NULL;
-    char *jpeg = readAttachment(&erpt, &report->screenshot, length);
+    char *jpeg = readObject(&erpt, OPEN_ATTACHMENT, &report->screenshot, length);
     serviceClose(&erpt);
     return jpeg;
 }

@@ -182,7 +182,7 @@ static const char *exceptionName(unsigned type) {
     }
 }
 
-// The error code the report was filed with: "  error code 2168-0002".
+// The error code the report was filed with, "  error code 2168-0002", and the crashed program's ID.
 static void emitErrorCode(Output *o, const char *record, size_t length) {
     Reader r = {record, length, 0};
     char line[512];
@@ -191,8 +191,12 @@ static void emitErrorCode(Output *o, const char *record, size_t length) {
         char text[64];
         snprintf(text, sizeof text, "Error code %.9s", line + strlen("  error code "));
         emit(o, LINE_TEXT, text);
-        return;
+        break;
     }
+    const uint64_t program = recordInfo(record, length).program;
+    if (!program) return;
+    snprintf(line, sizeof line, "Program ID %016llx", (unsigned long long)program);
+    emit(o, LINE_TEXT, line);
 }
 
 // The exception event of the faulting thread: "  type 4 … thread <ID> exception <type> (…) at <address> svc 0x60" or
@@ -239,6 +243,8 @@ RecordInfo recordInfo(const char *record, size_t length) {
         const char *program = strstr(line, " program ");
         if (startsWith(line, "  type 0 ") && program) {
             info.program = strtoull(program + 9, NULL, 16);
+            const char *name = strstr(program, " name \"");
+            if (name) sscanf(name + 7, "%15[^\"]", info.process);
             break;
         }
     }

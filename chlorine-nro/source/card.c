@@ -8,6 +8,8 @@
 #include <strings.h>
 #include <sys/stat.h>
 
+#include "names.h"
+
 #define MAX_FILE (4l << 20)
 #define MAX_LINES 256
 
@@ -20,6 +22,7 @@ void addReport(const Report *report) {
     Report *grown = realloc(g_reports, (g_report_count + 1) * sizeof *grown);
     if (!grown) {
         free(report->text);
+        free(report->lines);
         return;
     }
     g_reports = grown;
@@ -29,6 +32,7 @@ void addReport(const Report *report) {
     g_report_count++;
     Report *r = &g_reports[at];
     *r = *report;
+    if (!r->text) return;
     r->lines = malloc(MAX_LINES * sizeof *r->lines);
     r->line_count = r->lines ? recordLines(r->text, r->length, r->lines, MAX_LINES) : 0;
 }
@@ -46,6 +50,12 @@ void dropDeleted(void) {
         }
     }
     g_report_count = kept;
+}
+
+void dropOthers(void) {
+    for (int i = 0; i < g_report_count; i++)
+        if (g_reports[i].kind == KIND_OTHER) g_reports[i].on_console = false;
+    dropDeleted();
 }
 
 void freeReports(void) {
@@ -123,7 +133,7 @@ void loadCard(void) {
         bool listed = !recordIs(r.text);
         for (int i = 0; i < g_report_count && !listed; i++) {
             Report *other = &g_reports[i];
-            if (!other->on_console || other->path[0]) continue;
+            if (!other->text || !other->on_console || other->path[0]) continue;
             const RecordCopy copy = recordCompare(other->text, other->length, r.text, r.length);
             if (copy == COPY_WHOLE) memcpy(other->path, r.path, sizeof r.path);
             listed = copy != COPY_NONE;  // saving again replaces a partial copy
@@ -133,6 +143,11 @@ void loadCard(void) {
             continue;
         }
         readName(e->d_name, &r);
+        // Before 1.3.0, system programs were saved under their IDs.
+        const RecordInfo info = recordInfo(r.text, r.length);
+        char id[17];
+        snprintf(id, sizeof id, "%016llX", (unsigned long long)info.program);
+        if (!strcasecmp(r.game, id)) systemName(info.program, info.process, r.game, sizeof r.game);
         addReport(&r);
     }
     closedir(folder);
