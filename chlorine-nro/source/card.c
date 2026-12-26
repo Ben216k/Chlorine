@@ -9,6 +9,7 @@
 #include <sys/stat.h>
 
 #include "names.h"
+#include "plugins.h"
 
 #define MAX_FILE (4l << 20)
 #define MAX_LINES 256
@@ -143,11 +144,14 @@ void loadCard(void) {
             continue;
         }
         readName(e->d_name, &r);
-        // Before 1.3.0, system programs were saved under their IDs.
+        // A file from before 1.3.0 is named with a system program's ID. A plugin's can have the system program's name.
         const RecordInfo info = recordInfo(r.text, r.length);
-        char id[17];
+        char id[17], system[sizeof r.game] = "";
         snprintf(id, sizeof id, "%016llX", (unsigned long long)info.program);
-        if (!strcasecmp(r.game, id)) systemName(info.program, info.process, r.game, sizeof r.game);
+        systemName(info.program, info.process, system, sizeof system);
+        if ((!strcasecmp(r.game, id) || !strcmp(r.game, system)) && !pluginName(&info, r.game, sizeof r.game) &&
+            system[0])
+            memcpy(r.game, system, sizeof system);
         addReport(&r);
     }
     closedir(folder);

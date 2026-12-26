@@ -21,6 +21,9 @@ typedef struct {
 typedef struct {
     uint64_t program;  // the crashed process's program ID, or 0
     char process[16];  // its process name, or empty
+    int modules;
+    char module[24];   // the first module's name, or empty
+    char build[41];    // the first module's build ID, or empty
 } RecordInfo;
 
 // The process the record is for.

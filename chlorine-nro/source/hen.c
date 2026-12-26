@@ -32,7 +32,7 @@ HenInfo henInfo(void) {
         u32 phase, result;
         u64 detail;
     } status;
-    // The phases before Ready are the ones of installing it, and the ones after are the ways it's off.
+    // HEN is still installing it in the phases before Ready. In the ones after, it's off.
     if (R_SUCCEEDED(serviceDispatchOut(&hen, 24, status))) {
         if (status.phase == PHASE_READY) info.layeredfs = LAYEREDFS_ON;
         else if (status.phase >= PHASE_FAILED) info.layeredfs = LAYEREDFS_OFF;

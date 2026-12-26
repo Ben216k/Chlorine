@@ -29,6 +29,7 @@
 
 #include "error.h"
 #include "names.h"
+#include "plugins.h"
 #include "reports.h"
 
 #define LIST_SIZE 0x15E8
@@ -379,7 +380,8 @@ static void load(bool others) {
         }
         if (r.text) {
             const RecordInfo crashed = recordInfo(r.text, r.length);
-            programName(crashed.program, crashed.process, r.game, sizeof r.game);
+            if (!pluginName(&crashed, r.game, sizeof r.game))
+                programName(crashed.program, crashed.process, r.game, sizeof r.game);
         } else {
             describeError(&erpt, entries, attachments, &r);
         }

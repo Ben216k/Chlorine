@@ -298,7 +298,7 @@ static void clearAll(bool from_console) {
     afterDeleting();
 }
 
-// Loads reports with what their names and times need open.
+// Calls `load` with the services open that reports' names and times come from.
 static void withNames(void (*load)(void)) {
     const bool ncm = R_SUCCEEDED(ncmInitialize());
     const bool time = R_SUCCEEDED(timeInitialize());

@@ -11,7 +11,7 @@ char *__cxa_demangle(const char *mangled, char *buffer, size_t *length, int *sta
 
 typedef struct {
     char name[24];
-    char build[17];
+    char build[41];
 } Module;
 
 typedef struct {
@@ -64,7 +64,7 @@ static void readModule(const char *line, Module *modules, int *count) {
             strtok_r(NULL, " ", &save);  // its address]
         } else if (!strcmp(word, "build")) {
             const char *id = strtok_r(NULL, " ", &save);
-            if (id) snprintf(m->build, sizeof m->build, "%.16s", id);
+            if (id) snprintf(m->build, sizeof m->build, "%s", id);
         } else {
             shortName(word, m->name, sizeof m->name);
         }
@@ -248,6 +248,15 @@ RecordInfo recordInfo(const char *record, size_t length) {
             break;
         }
     }
+    Module modules[MAX_MODULES] = {0};
+    bool in_modules = false;
+    while (nextLine(&r, line, sizeof line)) {
+        if (startsWith(line, "modules")) in_modules = true;
+        else if (in_modules && startsWith(line, "  m")) readModule(line, modules, &info.modules);
+        else if (in_modules) break;
+    }
+    if (strcmp(modules[0].name, "m0")) snprintf(info.module, sizeof info.module, "%s", modules[0].name);
+    snprintf(info.build, sizeof info.build, "%s", modules[0].build);
     return info;
 }
 
@@ -321,7 +330,7 @@ int recordLines(const char *record, size_t length, Line *out, int max) {
     emit(&o, LINE_HEADING, "Modules");
     for (int i = 0; i < count; i++) {
         char text[64];
-        snprintf(text, sizeof text, "  %-16s%s", modules[i].name, modules[i].build[0] ? modules[i].build : "-");
+        snprintf(text, sizeof text, "  %-16s%.16s", modules[i].name, modules[i].build[0] ? modules[i].build : "-");
         emit(&o, LINE_TEXT, text);
     }
     return o.count;

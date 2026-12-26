@@ -14,7 +14,7 @@
 #define KAIHEN_SYSTEM CARD "/kaihen/system.json"
 #define MAX_FILE (1l << 20)
 
-// As of this day, the releases named with only a date don't serve system programs.
+// Releases named with only a date, up to this one, don't serve system programs.
 #define LAST_CHECKED 20261222
 
 static char *readFile(const char *path, size_t *length) {
@@ -65,8 +65,8 @@ static size_t lz4(const uint8_t *in, size_t in_size, uint8_t *out, size_t out_si
     return n;
 }
 
-// The first line of the records that an rtld writes, such as "chlorine-creport 1.2.1", from the NSO's read-only data.
-// Empty if it isn't one of ours. False if there's no file.
+// Finds the first line of the records that an rtld writes, such as "chlorine-creport 1.2.1". It's a string in the NSO's
+// read-only data. Empty if it isn't one of ours. False if there's no file.
 static bool readCreport(const char *path, char *out, size_t size) {
     out[0] = 0;
     size_t length = 0;
