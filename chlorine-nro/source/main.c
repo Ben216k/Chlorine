@@ -72,7 +72,8 @@ static int bothCount(void) {
 }
 
 static const char *place(const Report *r) {
-    if (r->kind != KIND_RECORD) return r->kind == KIND_STOCK ? "(stock creport)" : "";
+    if (r->kind == KIND_STOCK) return r->saved ? "(stock, saved to SD card)" : "(stock creport)";
+    if (r->kind == KIND_OTHER) return r->saved ? "(saved to SD card)" : "";
     if (!r->on_console) return "(only present on SD card)";
     return r->path[0] ? "(saved to SD card)" : "";
 }
@@ -189,7 +190,7 @@ static void drawConfirm(void) {
 
 static void drawReportFooter(void) {
     const Report *r = &g_reports[g_current];
-    const char *const save = r->path[0] || r->kind != KIND_RECORD ? "" : "(A) Save to SD   ";
+    const char *const save = r->path[0] || r->saved ? "" : "(A) Save to SD   ";
     const char *const scroll = r->line_count > BODY_ROWS ? "   (Up/Down) Scroll" : "";
     const char *const labels[] = {r->on_console ? "Delete from Console" : "Delete from SD", "Delete"};
     char line[160];
@@ -242,6 +243,17 @@ static void draw(void) {
 
 static void saveCurrent(void) {
     Report *r = &g_reports[g_current];
+    if (r->kind != KIND_RECORD) {
+        int missing;
+        const bool saved = saveError(r, &missing);
+        g_status_color = saved ? GREEN : RED;
+        if (!saved) snprintf(g_status, sizeof g_status, "Couldn't save to " ERRORS);
+        else if (!missing) snprintf(g_status, sizeof g_status, "Saved to " ERRORS);
+        else
+            snprintf(g_status, sizeof g_status, "Saved to " ERRORS " (couldn't save %d attachment%s)", missing,
+                     missing == 1 ? "" : "s");
+        return;
+    }
     bool with_screenshot = false;
     const bool saved = saveToCard(r, &with_screenshot);
     g_status_color = saved ? GREEN : RED;
@@ -354,7 +366,7 @@ static void updateReport(u64 down, int step) {
     } else if (down & HidNpadButton_X) {
         g_confirm = CONFIRM_DELETE;
         g_status[0] = 0;
-    } else if ((down & HidNpadButton_A) && r->kind == KIND_RECORD && !r->path[0]) {
+    } else if ((down & HidNpadButton_A) && !r->path[0] && !r->saved) {
         saveCurrent();
     }
 }

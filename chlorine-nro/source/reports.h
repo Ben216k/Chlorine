@@ -7,6 +7,7 @@
 #ifndef FOLDER
 #define FOLDER "sdmc:/chlorine"
 #endif
+#define ERRORS FOLDER "/errors"
 
 typedef struct {
     uint8_t id[0x14];
@@ -31,7 +32,8 @@ typedef struct {
     Id id;
     Id screenshot;
     bool has_screenshot;
-    char path[320];  // empty if it isn't on the SD card
+    char path[320];  // a record's file, or empty if it isn't on the SD card
+    bool saved;      // it has no record, and it's in ERRORS
 } Report;
 
 // Newest first.
@@ -62,6 +64,10 @@ void loadOthers(void);
 // Deletes a report from the error log. False if it's still there, with erpt's result in `rc`.
 bool deleteFromConsole(Report *report, uint32_t *rc);
 
+// Saves a report that has no record to its folder in ERRORS: report.txt with every field, and the attachments. False if
+// it can't be saved. `missing` is how many attachments couldn't be.
+bool saveError(Report *report, int *missing);
+
 // The report's screenshot as a JPEG, or NULL.
 char *consoleScreenshot(const Report *report, size_t *length);
 
@@ -75,8 +81,10 @@ void loadCard(void);
 // .jpg. Sets the report's path.
 bool saveToCard(Report *report, bool *with_screenshot);
 
+// The folder in ERRORS for a report that has no record.
+void errorFolder(const Report *report, char *out, size_t size);
+
+bool writeFile(const char *path, const char *data, size_t length);
+
 // Deletes the report's .txt and .jpg. False if the .txt is still there.
 bool deleteFromCard(Report *report);
-
-// A name in the console's font, which has ASCII only: Latin letters lose their accents, anything else is left out.
-void fold(const char *in, char *out, size_t size);

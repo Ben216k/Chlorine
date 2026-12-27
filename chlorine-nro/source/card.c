@@ -8,6 +8,7 @@
 #include <strings.h>
 #include <sys/stat.h>
 
+#include "game.h"
 #include "names.h"
 #include "plugins.h"
 
@@ -67,23 +68,6 @@ void freeReports(void) {
     free(g_reports);
     g_reports = NULL;
     g_report_count = 0;
-}
-
-void fold(const char *in, char *out, size_t size) {
-    static const char latin[] = "AAAAAAACEEEEIIIIDNOOOOOxOUUUUYTsaaaaaaaceeeeiiiidnooooo/ouuuuyty";
-    size_t n = 0;
-    for (const uint8_t *p = (const uint8_t *)in; *p && n + 1 < size;) {
-        if (*p < 0x80) {
-            out[n++] = *p++;
-        } else if (p[0] == 0xC3 && p[1] >= 0x80 && p[1] <= 0xBF) {
-            out[n++] = latin[p[1] - 0x80];
-            p += 2;
-        } else {
-            p++;
-            while ((*p & 0xC0) == 0x80) p++;
-        }
-    }
-    out[n] = 0;
 }
 
 // ---- reading --------------------------------------------------------------------------------------------------------
@@ -163,6 +147,30 @@ static void jpegPath(const char *path, char *out, size_t size) {
     snprintf(out, size, "%.*s.jpg", (int)strlen(path) - 4, path);
 }
 
+// "<time> <game>", without the characters that FAT doesn't allow.
+static void fileName(const Report *r, char *out, size_t size) {
+    snprintf(out, size, "%s %s", r->file_time, r->game);
+    for (char *c = out; *c; c++)
+        if (strchr("\\/:*?\"<>|", *c)) *c = '-';
+}
+
+void errorFolder(const Report *r, char *out, size_t size) {
+    char name[sizeof r->file_time + sizeof r->game];
+    fileName(r, name, sizeof name);
+    // A folder's name can't end in a dot or a space.
+    for (size_t n = strlen(name); n && (name[n - 1] == '.' || name[n - 1] == ' ');) name[--n] = 0;
+    snprintf(out, size, ERRORS "/%s", name);
+}
+
+bool writeFile(const char *path, const char *data, size_t length) {
+    FILE *f = fopen(path, "wb");
+    if (!f) return false;
+    bool ok = fwrite(data, 1, length, f) == length;
+    if (fclose(f)) ok = false;
+    if (!ok) remove(path);
+    return ok;
+}
+
 static bool saveScreenshot(const Report *r, const char *path) {
     if (!r->has_screenshot) return false;
     size_t length = 0;
@@ -170,21 +178,16 @@ static bool saveScreenshot(const Report *r, const char *path) {
     if (!jpeg) return false;
     char jpg[sizeof r->path];
     jpegPath(path, jpg, sizeof jpg);
-    FILE *f = fopen(jpg, "wb");
-    bool ok = f && fwrite(jpeg, 1, length, f) == length;
-    if (f && fclose(f)) ok = false;
-    if (f && !ok) remove(jpg);
+    const bool ok = writeFile(jpg, jpeg, length);
     free(jpeg);
     return ok;
 }
 
 bool saveToCard(Report *r, bool *with_screenshot) {
-    char path[sizeof r->path], game[sizeof r->game];
-    snprintf(game, sizeof game, "%s", r->game);
-    for (char *c = game; *c; c++)
-        if (strchr("\\/:*?\"<>|", *c)) *c = '-';
+    char path[sizeof r->path], name[sizeof r->file_time + sizeof r->game];
+    fileName(r, name, sizeof name);
     mkdir(FOLDER, 0777);
-    snprintf(path, sizeof path, FOLDER "/%s %s.txt", r->file_time, game);
+    snprintf(path, sizeof path, FOLDER "/%s.txt", name);
     FILE *f = fopen(path, "wb");
     if (!f) return false;
     bool ok = recordWrite(f, r->text, r->length);
