@@ -67,12 +67,12 @@ bool pluginName(const RecordInfo *info, char *out, size_t size) {
         if (!strcmp(info->build, g_hen)) return snprintf(out, size, HEN_NAME), true;
         for (int i = 0; i < g_plugin_count; i++)
             if (!strcmp(info->build, g_plugins[i].build))
-                return snprintf(out, size, "%s (plugin)", g_plugins[i].name), true;
+                return snprintf(out, size, "%s", g_plugins[i].name), true;
     }
     // Nintendo's system programs have no module names, so one with a name is homebrew that has since been updated or
     // removed. More than one module means a mod in a system program.
     if (info->modules != 1 || !info->module[0]) return false;
     if (!strcmp(info->module, "hen")) snprintf(out, size, HEN_NAME);
-    else snprintf(out, size, "%s (plugin?)", info->module);
+    else snprintf(out, size, "%s", info->module);
     return true;
 }
