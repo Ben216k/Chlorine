@@ -9,5 +9,5 @@
 // Copies a string field's value. False if the report doesn't have it.
 bool errorField(const uint8_t *body, size_t length, const char *key, char *out, size_t size);
 
-// Writes every field to `f`, one on each line. False if a write fails or the body can't be read to its end.
+// Writes every field to `f` on its own line. Returns false if a write fails or the body can't be read to its end.
 bool errorWrite(FILE *f, const uint8_t *body, size_t length);

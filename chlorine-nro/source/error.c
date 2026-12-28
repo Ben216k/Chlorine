@@ -42,7 +42,7 @@ typedef struct {
     size_t length, at;
 } Body;
 
-// A big-endian number of `size` bytes.
+// Reads a big-endian number of `size` bytes.
 static bool number(Body *b, size_t size, uint64_t *out) {
     if (size > b->length - b->at) return false;
     *out = 0;
@@ -106,7 +106,7 @@ static bool writeValue(FILE *f, Body *b, int depth) {
     case 0xD9: case 0xDA: case 0xDB: return number(b, 1u << (type - 0xD9), &n) && writeBytes(f, b, n, true);
     case 0xDC: case 0xDD: return number(b, type == 0xDC ? 2 : 4, &n) && writeList(f, b, n, false, depth);
     case 0xDE: case 0xDF: return number(b, type == 0xDE ? 2 : 4, &n) && writeList(f, b, n, true, depth);
-    default: return false;  // extension types, which erpt doesn't use
+    default: return false;  // erpt doesn't use extension types.
     }
 }
 

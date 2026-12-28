@@ -32,8 +32,8 @@ typedef struct {
     Id id;
     Id screenshot;
     bool has_screenshot;
-    char path[320];  // a record's file, or empty if it isn't on the SD card
-    bool saved;      // it has no record, and it's in ERRORS
+    char path[320];  // empty if it isn't on the SD card
+    bool saved;      // Only a report without a record uses this. Its files are in ERRORS.
 } Report;
 
 // Newest first.
@@ -64,8 +64,8 @@ void loadOthers(void);
 // Deletes a report from the error log. False if it's still there, with erpt's result in `rc`.
 bool deleteFromConsole(Report *report, uint32_t *rc);
 
-// Saves a report that has no record to its folder in ERRORS: report.txt with every field, and the attachments. False if
-// it can't be saved. `missing` is how many attachments couldn't be.
+// Saves a report that has no record to its folder in ERRORS. report.txt has every field, and the attachments are next
+// to it. Returns false if report.txt can't be saved. `missing` gets how many attachments couldn't be.
 bool saveError(Report *report, int *missing);
 
 // The report's screenshot as a JPEG, or NULL.
@@ -81,7 +81,7 @@ void loadCard(void);
 // .jpg. Sets the report's path.
 bool saveToCard(Report *report, bool *with_screenshot);
 
-// The folder in ERRORS for a report that has no record.
+// Gets the folder in ERRORS for a report that has no record.
 void errorFolder(const Report *report, char *out, size_t size);
 
 bool writeFile(const char *path, const char *data, size_t length);

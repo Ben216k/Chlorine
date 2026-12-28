@@ -147,7 +147,7 @@ static void jpegPath(const char *path, char *out, size_t size) {
     snprintf(out, size, "%.*s.jpg", (int)strlen(path) - 4, path);
 }
 
-// "<time> <game>", without the characters that FAT doesn't allow.
+// Makes "<time> <game>" and replaces the characters that FAT doesn't allow.
 static void fileName(const Report *r, char *out, size_t size) {
     snprintf(out, size, "%s %s", r->file_time, r->game);
     for (char *c = out; *c; c++)
