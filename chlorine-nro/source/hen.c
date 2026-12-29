@@ -1,7 +1,5 @@
-// Asks the running HEN about itself. hbloader gives a homebrew RO's session as a service override, and RO opens a HEN
-// session with command 65004. On that session:
-//   24  the LayeredFS status
-//   32  okaihen's notification setting, which no other HEN has
+// Asks the running HEN whether LayeredFS is on. hbloader gives a homebrew RO's session as a service override, and RO opens
+// a HEN session with command 65004. Command 24 on that session returns the LayeredFS status.
 #include <switch.h>
 
 #include "setup.h"
@@ -24,21 +22,19 @@ static bool openHen(Service *hen) {
     return true;
 }
 
-HenInfo henInfo(void) {
-    HenInfo info = {LAYEREDFS_UNKNOWN, false};
+LayeredFs henLayeredFs(void) {
+    LayeredFs layeredfs = LAYEREDFS_UNKNOWN;
     Service hen;
-    if (!openHen(&hen)) return info;
+    if (!openHen(&hen)) return layeredfs;
     struct {
         u32 phase, result;
         u64 detail;
     } status;
     // HEN is still installing it in the phases before Ready. In the ones after, it's off.
     if (R_SUCCEEDED(serviceDispatchOut(&hen, 24, status))) {
-        if (status.phase == PHASE_READY) info.layeredfs = LAYEREDFS_ON;
-        else if (status.phase >= PHASE_FAILED) info.layeredfs = LAYEREDFS_OFF;
+        if (status.phase == PHASE_READY) layeredfs = LAYEREDFS_ON;
+        else if (status.phase >= PHASE_FAILED) layeredfs = LAYEREDFS_OFF;
     }
-    u8 notifications;
-    info.okaihen = R_SUCCEEDED(serviceDispatchOut(&hen, 32, notifications));
     serviceClose(&hen);
-    return info;
+    return layeredfs;
 }

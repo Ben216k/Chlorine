@@ -112,7 +112,7 @@ static void drawList(void) {
     if (g_error[0]) {
         at(TITLE_ROW, MARGIN);
         printf(RED "%s" RESET, g_error);
-    } else if (g_setup.state == SETUP_BROKEN) {
+    } else if (g_setup.message[0]) {
         at(TITLE_ROW, MARGIN);
         printf(RED "%s" RESET, g_setup.message);
     }
@@ -157,9 +157,9 @@ static void drawManage(void) {
     printf("kaiHEN     %s", g_setup.kaihen[0] ? g_setup.kaihen : "unknown version");
     at(row++, MARGIN);
     printf("LayeredFS  %s%s", g_setup.layeredfs ? "on" : "off", g_setup.layeredfs_live ? "" : " (from kaihen.ini)");
-    if (g_setup.state == SETUP_WORKS) return;
+    if (!g_setup.message[0]) return;
     at(row + 1, MARGIN);
-    printf("%s%s" RESET, g_setup.state == SETUP_BROKEN ? RED : "", g_setup.message);
+    printf(RED "%s" RESET, g_setup.message);
 }
 
 static void drawConfirm(void) {
@@ -428,9 +428,9 @@ static void start(void) {
     while (newest < g_report_count && !g_reports[newest].on_console) newest++;
     const bool crashed = newest < g_report_count;
     const char *record = crashed ? g_reports[newest].text : NULL;
-    g_setup = checkSetup(record, crashed);
+    g_setup = checkSetup();
     g_current = crashed ? newest : 0;
-    g_screen = record && g_setup.state != SETUP_BROKEN ? SCREEN_REPORT : SCREEN_LIST;
+    g_screen = record && !g_setup.message[0] ? SCREEN_REPORT : SCREEN_LIST;
 }
 
 int main(void) {

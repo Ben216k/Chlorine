@@ -14,9 +14,6 @@
 #define KAIHEN_SYSTEM CARD "/kaihen/system.json"
 #define MAX_FILE (1l << 20)
 
-// Releases named with only a date, up to this one, don't serve system programs.
-#define LAST_CHECKED 20261222
-
 static char *readFile(const char *path, size_t *length) {
     FILE *f = fopen(path, "rb");
     if (!f) return NULL;
@@ -131,83 +128,28 @@ static void readKaihen(char *out, size_t size) {
     free(text);
 }
 
-// The date of a release named with only a date and a number, such as 20261201.1, or 0. Upstream and SeanHeuc's fork name
-// their releases that way. The forks that serve system programs add a word or use other numbers.
-static long plainDate(const char *version) {
-    if (strspn(version, "0123456789") != 8) return 0;
-    const char *rest = version + 8;
-    if (*rest && (*rest != '.' || !rest[1] || rest[1 + strspn(rest + 1, "0123456789")])) return 0;
-    return strtol(version, NULL, 10);
-}
-
 // ---- the check ------------------------------------------------------------------------------------------------------
 
-static Setup *result(Setup *s, SetupState state, const char *message) {
-    s->state = state;
-    snprintf(s->message, sizeof s->message, "%s", message);
-    return s;
+static const char *problem(bool has_mod, bool readable, bool has_own, bool layeredfs) {
+    if (!has_mod && !has_own) return "Chlorine's creport isn't installed, so new crashes won't be caught.";
+    if (has_mod && !readable) return "Another mod replaces creport, so Chlorine can't read new crashes.";
+    if (!layeredfs) return "kaiHEN's LayeredFS is off, so new crashes won't be caught.";
+    if (!has_mod && !setting("modules", "creport", true))
+        return "creport is turned off in kaihen.ini, so new crashes won't be caught.";
+    return "";
 }
 
-static void judge(Setup *s, const char *newest, bool crashes) {
+Setup checkSetup(void) {
+    Setup s = {0};
     char mod[64], own[64];
     const bool has_mod = readCreport(MOD_CREPORT, mod, sizeof mod);
-    bool has_own = readCreport(BUILT_IN_CREPORT, own, sizeof own);
-    const bool own_on = has_own && setting("modules", "creport", true);
-    const HenInfo hen = henInfo();
-    if (hen.okaihen) {
-        // It has no creport of its own and installs over another kaiHEN, whose creport and system.json can still be there.
-        has_own = false;
-        own[0] = 0;
-        snprintf(s->kaihen, sizeof s->kaihen, "okaihen");
-    } else {
-        readKaihen(s->kaihen, sizeof s->kaihen);
-    }
-    s->layeredfs_live = hen.layeredfs != LAYEREDFS_UNKNOWN;
-    s->layeredfs = s->layeredfs_live ? hen.layeredfs == LAYEREDFS_ON : setting("layeredfs", "enabled", true);
-    s->built_in = !has_mod && has_own;
-    snprintf(s->creport, sizeof s->creport, "%s", has_mod ? mod : own);
-
-    if (!has_mod && !has_own) {
-        result(s, SETUP_BROKEN, "Chlorine's creport isn't installed, so new crashes won't be caught.");
-        return;
-    }
-    if (has_mod && !mod[0]) {
-        result(s, SETUP_BROKEN, "Another mod replaces creport, so Chlorine can't read new crashes.");
-        return;
-    }
-    if (!s->layeredfs) {
-        result(s, SETUP_BROKEN, "kaiHEN's LayeredFS is off, so new crashes won't be caught.");
-        return;
-    }
-    if (!has_mod && !own_on) {
-        result(s, SETUP_BROKEN, "creport is turned off in kaihen.ini, so new crashes won't be caught.");
-        return;
-    }
-
-    // A built-in creport with the release's own version came with it, so the release serves it.
-    const char *own_version = strchr(own, ' ');
-    if (own_version && s->kaihen[0] && !strcmp(own_version + 1, s->kaihen)) return;
-    if (hen.okaihen) return;
-    // Ben216k's fork names the releases that serve system programs.
-    if (strstr(s->kaihen, ".chlorine") || strstr(s->kaihen, ".sysprog")) return;
-    const long date = plainDate(s->kaihen);
-    if (date && date <= LAST_CHECKED && !has_own) {
-        char message[128];
-        snprintf(message, sizeof message, "Chlorine isn't supported on kaiHEN %.12s. New crashes won't be caught.", s->kaihen);
-        result(s, SETUP_BROKEN, message);
-        return;
-    }
-    const size_t n = strlen(s->creport);
-    if (newest && n && !strncmp(newest, s->creport, n) && newest[n] == '\n') return;
-    if (crashes && !newest) {
-        result(s, SETUP_BROKEN, "The newest crash wasn't caught. This kaiHEN may not be supported.");
-        return;
-    }
-    result(s, SETUP_UNSURE, "Can't tell if this kaiHEN is supported until something crashes.");
-}
-
-Setup checkSetup(const char *newest, bool crashes) {
-    Setup s = {.state = SETUP_WORKS};
-    judge(&s, newest, crashes);
+    const bool has_own = readCreport(BUILT_IN_CREPORT, own, sizeof own);
+    const LayeredFs live = henLayeredFs();
+    readKaihen(s.kaihen, sizeof s.kaihen);
+    s.layeredfs_live = live != LAYEREDFS_UNKNOWN;
+    s.layeredfs = s.layeredfs_live ? live == LAYEREDFS_ON : setting("layeredfs", "enabled", true);
+    s.built_in = !has_mod && has_own;
+    snprintf(s.creport, sizeof s.creport, "%s", has_mod ? mod : own);
+    snprintf(s.message, sizeof s.message, "%s", problem(has_mod, mod[0], has_own, s.layeredfs));
     return s;
 }
