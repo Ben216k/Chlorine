@@ -98,7 +98,7 @@ Exemptions:
 
 ## Credits
 
-- kurumuz for kaiHEN
+- kurumuz and Souldbminer for kaiHEN
 - Chlorine was developed with assistance from Anthropic's Claude Opus 5.5/5.6 during research, implementation, and debugging. Design/architectural/user-facing decisions and this document were entirely made by me.
 
 ![Chlorine Homebrew app preview](extras/chlorine-app.jpg)
